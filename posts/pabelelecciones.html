@@ -199,7 +199,7 @@ table.tp tr.tot td{font-weight:700;border-top:2px solid #17202e}
   <div class="band"><div class="st"><div class="big">592.891</div><div class="lab">votos de Pabel Muñoz, 39,92 % de los 1.485.341 votos válidos</div></div><div class="st"><div class="big" style="color:#257de0">+18,8 pts</div><div class="lab">sobre Harold Burbano (ADN), segundo con 21,1 % y 313.362 votos</div></div><div class="st"><div class="big">60 de 65</div><div class="lab">parroquias ganadas; las cinco restantes se las llevó Burbano</div></div><div class="st"><div class="big">+14,7 pts</div><div class="lab">frente a 2023 en el cantón (25,2 % → 39,9 %)</div></div></div>
 </div>
 <div class="col">
-  <div class="warn"><b>Conteo completo.</b> El archivo del CNE trae las 6.105 juntas del cantón, con corte al 3 de diciembre de 2026, 06:05. Ya no hay actas por contar y las cifras no cambian. La sección 08 explica qué tan ajustadas fueron las derrotas.</div>
+  <div class="warn"><b>Conteo completo.</b> El archivo del CNE trae las 6.105 juntas del cantón, con corte al 3 de diciembre de 2026, 06:05. 100 % de las actas contabilizadas.</div>
 
   <h2><span class="num">01</span>La lectura en un minuto</h2>
   
@@ -620,20 +620,20 @@ var DY={RUMIPAMBA:-6,CUMBAYA:10};
 var LABELED=['CALDERON','CHILLOGALLO','COTOCOLLAO','CUMBAYA','RUMIPAMBA','PUELLARO','NANEGALITO','KENNEDY','GUAMANI'];
 function renderScatter(){
   var host=document.getElementById('scatter');host.innerHTML='';
-  var W=Math.max(300,host.clientWidth||600),H=W<520?Math.round(Math.max(340,Math.min(470,W*1.08))):Math.round(Math.max(320,Math.min(500,W*.7)));
+  var W=Math.max(300,host.clientWidth||600),H=W<520?Math.round(Math.max(340,Math.min(470,W*1.08))):Math.round(Math.max(320,Math.min(500,W*.7)));if(state.xvar==='mu23'){H=Math.round(Math.min(W,560));}
   var m={l:44,r:12,t:12,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b,xv=state.xvar;
-  var xr=xv==='mu23'?[14,42]:[22,72],yr=[24,56];
+  var xr=xv==='mu23'?[15,55]:[15,75],yr=[15,55];
   var X=function(v){return m.l+(v-xr[0])/(xr[1]-xr[0])*iw;},Y=function(v){return m.t+ih-(v-yr[0])/(yr[1]-yr[0])*ih;};
   var s=el('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Dispersión de parroquias: porcentaje de Muñoz en 2026 contra '+(xv==='mu23'?'su porcentaje en 2023':'el NO del referéndum de 2025')});
   var g=el('g',{});s.appendChild(g);
-  var xt=xv==='mu23'?[15,20,25,30,35,40]:[25,35,45,55,65],yt=[25,30,35,40,45,50,55];
+  var xt=xv==='mu23'?[15,25,35,45,55]:[15,25,35,45,55,65,75],yt=[15,25,35,45,55];
   yt.forEach(function(t){g.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e7e7e7','stroke-width':1}));g.appendChild(el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end','font-size':11,fill:'#666'},t));});
   xt.forEach(function(t){g.appendChild(el('line',{x1:X(t),x2:X(t),y1:m.t,y2:m.t+ih,stroke:'#f0f0f0','stroke-width':1}));g.appendChild(el('text',{x:X(t),y:m.t+ih+16,'text-anchor':'middle','font-size':11,fill:'#666'},t));});
   g.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:m.t+ih,y2:m.t+ih,stroke:'#c2c2c2'}));
   g.appendChild(el('text',{x:m.l+iw/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'#444'},xv==='mu23'?'Muñoz en 2023 (% de votos válidos)':'NO en el referéndum de 2025, casillero C (%)'));
   g.appendChild(el('text',{x:12,y:m.t+ih/2,'text-anchor':'middle','font-size':12,fill:'#444',transform:'rotate(-90 12 '+(m.t+ih/2)+')'},'Muñoz en 2026 (% de votos válidos)'));
-  if(xv==='mu23'){var d0=Math.max(xr[0],yr[0]),d1=Math.min(xr[1],yr[1]);g.appendChild(el('line',{x1:X(d0),y1:Y(d0),x2:X(d1),y2:Y(d1),stroke:'#9c9c9c','stroke-dasharray':'4 4'}));
-    g.appendChild(el('text',{x:X(35.5),y:Y(35.5)+15,'font-size':10.5,fill:'#777','text-anchor':'middle',transform:'rotate('+(Math.atan2(Y(d0)-Y(d1),X(d1)-X(d0))*-180/Math.PI).toFixed(1)+' '+X(35.5)+' '+(Y(35.5)+15)+')'},'sin cambio (2026 = 2023)'));}
+  (function(){var d0=Math.max(xr[0],yr[0]),d1=Math.min(xr[1],yr[1]),lx=xv==='mu23'?40:25;g.appendChild(el('line',{x1:X(d0),y1:Y(d0),x2:X(d1),y2:Y(d1),stroke:'#555','stroke-width':1.4,'stroke-dasharray':'2 5','stroke-linecap':'round'}));
+    g.appendChild(el('text',{x:X(lx),y:Y(lx)+15,'font-size':10.5,fill:'#777','text-anchor':'middle',transform:'rotate('+(Math.atan2(Y(d0)-Y(d1),X(d1)-X(d0))*-180/Math.PI).toFixed(1)+' '+X(lx)+' '+(Y(lx)+15)+')'},xv==='mu23'?'sin cambio (2026 = 2023)':'2026 = NO 2025'));})();
   var pts=P.map(function(p){return {x:p[xv],y:p.pct,w:p.val};}),f=wls(pts);
   var x0=Math.max(xr[0],(yr[0]-f.a)/f.b),x1=Math.min(xr[1],(yr[1]-f.a)/f.b);g.appendChild(el('line',{x1:X(x0),y1:Y(f.a+f.b*x0),x2:X(x1),y2:Y(f.a+f.b*x1),stroke:INK,'stroke-width':1.5}));
   var mxv=Math.max.apply(null,P.map(function(p){return p.val;}));
@@ -645,7 +645,7 @@ function renderScatter(){
   });
   P.forEach(function(p){var flip=X(p[xv])>W-m.r-110,rr=3.2+11*Math.sqrt(p.val/mxv)+3;var t=el('text',{x:X(p[xv])+(flip?-1:1)*rr,y:Y(p.pct)+4+(DY[p.k]||0),'font-size':11,'font-weight':700,fill:INK,stroke:'#fff','stroke-width':3,'paint-order':'stroke','text-anchor':flip?'end':'start','pointer-events':'none'},p.n);
     t.style.display=LABELED.indexOf(p.k)>=0?'':'none';g.appendChild(t);scat.lab[p.k]=t;});
-  document.getElementById('fitnote').textContent='Recta negra: ajuste lineal ponderado por votos válidos (R² = '+fd(f.r2,2)+', pendiente '+fd(f.b,2)+').'+(xv==='mu23'?' Línea punteada: mismo porcentaje en 2026 que en 2023.':'');
+  document.getElementById('fitnote').textContent='Recta negra: ajuste lineal ponderado por votos válidos (R² = '+fd(f.r2,2)+', pendiente '+fd(f.b,2)+').'+(xv==='mu23'?' Línea punteada: mismo porcentaje en 2026 que en 2023.':' Línea punteada: Muñoz 2026 con el mismo porcentaje que el NO de 2025.');
   var pos=P.map(function(p){return {k:p.k,x:X(p[xv]),y:Y(p.pct),r:3.2+11*Math.sqrt(p.val/mxv)};});
   function nearest(e){var rc=s.getBoundingClientRect(),mx=e.clientX-rc.left,my=e.clientY-rc.top,best=null,bs=1e9,reach=(e.pointerType==='touch'||e.type==='click'&&window.matchMedia&&matchMedia('(hover:none)').matches)?22:10;
     pos.forEach(function(q){var d=Math.hypot(q.x-mx,q.y-my);if(d<=q.r+reach&&d-q.r<bs){bs=d-q.r;best=q.k;}});return best;}
