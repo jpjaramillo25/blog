@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructor de propuesta de investigación · Taller de tesina</title>
+<style>
+:root{
+  --tinta:#1a1f2b; --tinta2:#4a5365; --linea:#dcdfe6; --fondo:#f6f7f9;
+  --papel:#ffffff; --acento:#2d5f8a; --acento2:#8a4a2d; --ok:#2f7a4f; --alerta:#a8431f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.55;font-size:16px}
+header{background:var(--tinta);color:#fff;padding:26px 20px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header h1{margin:0 0 6px;font-size:23px;font-weight:normal;letter-spacing:.2px}
+header p{margin:0;color:#c3c9d4;font-size:14px}
+nav.tabs{background:var(--papel);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20}
+nav.tabs .wrap{display:flex;gap:4px}
+nav.tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:14px 16px;
+  font-family:inherit;font-size:15px;color:var(--tinta2);cursor:pointer}
+nav.tabs button.on{color:var(--acento);border-bottom-color:var(--acento);font-weight:bold}
+main{padding:28px 0 90px}
+section.panel{display:none}
+section.panel.on{display:block}
+.intro{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--acento);
+  padding:16px 18px;margin-bottom:22px;font-size:14.5px;color:var(--tinta2)}
+.intro strong{color:var(--tinta)}
+.campo{background:var(--papel);border:1px solid var(--linea);margin-bottom:16px;padding:18px 20px}
+.campo h3{margin:0 0 4px;font-size:16.5px;color:var(--acento)}
+.campo .guia{font-size:13.5px;color:var(--tinta2);margin:0 0 4px}
+.campo .ej{font-size:13px;color:#6b7383;font-style:italic;margin:0 0 10px;
+  border-left:2px solid var(--linea);padding-left:10px}
+textarea{width:100%;border:1px solid var(--linea);padding:11px 12px;font-family:inherit;
+  font-size:15px;line-height:1.5;color:var(--tinta);resize:vertical;background:#fcfcfd}
+textarea:focus{outline:none;border-color:var(--acento);background:#fff}
+input[type=text]{width:100%;border:1px solid var(--linea);padding:9px 11px;font-family:inherit;font-size:15px;background:#fcfcfd}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12.5px;color:#777f8d}
+.meta .ok{color:var(--ok)} .meta .mal{color:var(--alerta)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.barra{position:fixed;bottom:0;left:0;right:0;background:var(--tinta);color:#fff;padding:11px 0;z-index:30}
+.barra .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.contador{font-size:13.5px;color:#c3c9d4}
+.contador b{color:#fff;font-size:15px}
+.btn{background:var(--acento);color:#fff;border:none;padding:10px 16px;font-family:inherit;
+  font-size:14px;cursor:pointer;border-radius:2px}
+.btn:hover{background:#24496a}
+.btn.sec{background:none;border:1px solid #5c6476;color:#dfe3ea}
+.btn.sec:hover{background:#2a3040}
+.niveles{display:flex;flex-direction:column;gap:0;border:1px solid var(--linea);margin-bottom:12px}
+.niv{display:flex;align-items:flex-start;gap:14px;padding:11px 14px;cursor:pointer;
+  border-bottom:1px solid var(--linea);background:var(--papel);transition:background .12s}
+.niv:last-child{border-bottom:none}
+.niv:hover{background:#f4f7fa}
+.niv .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--linea);
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--tinta2);background:#fff;margin-top:1px}
+.niv .et{flex:0 0 108px;font-size:13px;color:var(--tinta2);font-variant:small-caps;letter-spacing:.3px;margin-top:3px}
+.niv .tx{flex:1 1 auto;font-size:14px;line-height:1.45}
+.niv.sel{background:#eaf2f9}
+.niv.sel .num{background:var(--acento);color:#fff;border-color:var(--acento);font-weight:bold}
+.niv.sel .et{color:var(--acento);font-weight:bold}
+@media(max-width:620px){.niv{flex-wrap:wrap}.niv .et{flex:1 1 auto}.niv .tx{flex:1 1 100%;margin-left:40px}}
+.crit{background:var(--papel);border:1px solid var(--linea);margin-bottom:18px;padding:16px 18px}
+.crit h3{margin:0 0 3px;font-size:16px;color:var(--acento2)}
+.crit .peso{font-size:12.5px;color:#777f8d;margin:0 0 10px}
+.puntaje{background:#eef1f5;border:1px solid var(--linea);padding:14px 18px;margin-bottom:18px;font-size:15px}
+.puntaje b{font-size:19px;color:var(--acento)}
+.aviso{font-size:13px;color:var(--alerta);margin-top:4px}
+.pauta-tot{background:var(--tinta);color:#fff;padding:16px 20px;margin-bottom:18px;font-size:15px}
+.pauta-tot b{font-size:22px;color:#9fd0f0}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--ok);
+  color:#fff;padding:11px 20px;font-size:14px;border-radius:3px;opacity:0;transition:opacity .25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}table.rub,table.rub tbody,table.rub tr,table.rub td,table.rub th{display:block;width:100%}table.rub th{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Constructor de la propuesta de investigación</h1>
+    <p>Taller de tesina · FLACSO Ecuador · Redacción guiada párrafo por párrafo y evaluación entre pares</p>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap">
+  <button id="t1" class="on" onclick="tab(1)">1 · Escribir la propuesta</button>
+  <button id="t2" onclick="tab(2)">2 · Evaluar a un compañero</button>
+  <button id="t3" onclick="tab(3)">3 · Pauta del docente</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= PANEL 1 ================= -->
+<section id="p1" class="panel on">
+
+  <div class="intro">
+    <strong>Cómo funciona.</strong> Cada casillero es <em>un párrafo</em> de la propuesta. Escriba dentro del rango de palabras sugerido: el conjunto debe quedar por debajo de las <strong>1.900 palabras</strong> (≈ 5 páginas a espacio 1,5 con la bibliografía). Siga el orden; no deje casilleros vacíos. Al terminar, pulse <em>Copiar propuesta a Word</em>, pegue en un documento en blanco (Ctrl+V) y envíe el archivo al compañero que le fue asignado. El texto se guarda solo en este navegador.
+  </div>
+
+  <div class="campo">
+    <div class="grid2">
+      <div><h3>Autor/a</h3><input type="text" id="autor" placeholder="Nombres y apellidos"></div>
+      <div><h3>Título provisional</h3><input type="text" id="titulo" placeholder="Un título que anuncie la relación que se estudia"></div>
+    </div>
+  </div>
+
+  <div id="campos"></div>
+
+  <div class="campo">
+    <h3>12 · Bibliografía preliminar</h3>
+    <p class="guia">Mínimo diez referencias, en el estilo de citación que use su tesina, ordenadas alfabéticamente. La bibliografía es, para quien lee, el primer indicio de seriedad: debe incluir los trabajos que usted discute en los párrafos 3 y 4.</p>
+    <textarea id="biblio" rows="7" placeholder="Apellido, Nombre. Año. Título. Lugar: Editorial."></textarea>
+    <div class="meta"><span id="m-biblio">0 referencias</span><span>No cuenta en el límite de palabras, sí en el de páginas</span></div>
+  </div>
+
+</section>
+
+<!-- ================= PANEL 2 ================= -->
+<section id="p2" class="panel">
+
+  <div class="intro">
+    <strong>Evaluación entre pares.</strong> Lea completa la propuesta que recibió antes de puntuar. Marque un nivel en cada criterio y <em>justifique</em>: una puntuación sin justificación específica no vale. La justificación debe citar o parafrasear el párrafo concreto que la sustenta. Recuerde que lo que se califica aquí no es solo la propuesta de su compañero, sino <strong>la calidad de su aplicación de esta rúbrica</strong>: la precisión del diagnóstico y la utilidad de las sugerencias.
+  </div>
+
+  <div class="campo">
+    <div class="grid2">
+      <div><h3>Evaluador/a</h3><input type="text" id="evaluador" placeholder="Su nombre"></div>
+      <div><h3>Propuesta evaluada (autor/a)</h3><input type="text" id="evaluado" placeholder="Nombre del compañero/a"></div>
+    </div>
+  </div>
+
+  <div id="criterios"></div>
+
+  <div class="puntaje">
+    Puntaje: <b id="total">0</b> / 32 &nbsp;·&nbsp; Nota equivalente sobre 7: <b id="nota">0,0</b>
+    <div id="faltan" class="aviso"></div>
+  </div>
+
+  <div class="campo">
+    <h3>Síntesis para el autor/a</h3>
+    <p class="guia">Tres frases: (a) la mayor fortaleza de la propuesta; (b) el problema más grave que debe resolver antes de la entrega definitiva; (c) una acción concreta para resolverlo (una lectura, una reformulación, un recorte del caso, una fuente).</p>
+    <textarea id="sintesis" rows="5" placeholder="(a) ...&#10;(b) ...&#10;(c) ..."></textarea>
+    <div class="meta"><span id="m-sintesis">0 palabras</span><span>mínimo 80</span></div>
+  </div>
+
+</section>
+
+<!-- ================= PANEL 3 ================= -->
+<section id="p3" class="panel">
+
+  <div class="intro">
+    <strong>Pauta para calificar la evaluación entre pares.</strong> Esta pauta no califica la propuesta, sino <em>la calidad del trabajo del evaluador</em>: si leyó, si diagnosticó bien y si su devolución le sirve a quien la recibe. Se aplica sobre el documento de evaluación que el estudiante entregó. Puntaje máximo 7, consistente con la escala del curso.
+  </div>
+
+  <div class="campo">
+    <div class="grid2">
+      <div><h3>Estudiante evaluador/a (quien recibe esta nota)</h3><input type="text" id="p-estudiante" placeholder="Nombre"></div>
+      <div><h3>Propuesta que evaluó</h3><input type="text" id="p-propuesta" placeholder="Autor/a de la propuesta revisada"></div>
+    </div>
+  </div>
+
+  <div id="pauta"></div>
+
+  <div class="pauta-tot">
+    Nota de la evaluación entre pares: <b id="p-nota">0,0</b> / 7
+    <span id="p-faltan" style="display:block;font-size:13px;color:#ffb3a0;margin-top:4px"></span>
+  </div>
+
+  <div class="campo">
+    <h3>Comentario global del docente</h3>
+    <textarea id="p-coment" rows="4" placeholder="Qué hizo bien como evaluador y qué debe cambiar en la próxima revisión."></textarea>
+  </div>
+
+</section>
+
+</main>
+
+<div class="barra"><div class="wrap">
+  <span class="contador" id="estado">—</span>
+  <span>
+    <button class="btn sec" onclick="limpiar()">Borrar todo</button>
+    <button class="btn" id="btnCopiar" onclick="copiar()">Copiar a Word</button>
+  </span>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Definición de los párrafos de la propuesta ---------- */
+const CAMPOS = [
+ {id:'p01', t:'1 · Apertura: la pregunta o la tesis',
+  g:'El primer párrafo es su única oportunidad de capturar al lector. Abra con una pregunta no retórica (cuya respuesta no sea obvia) o con una afirmación fuerte. Aquí conviene sobreafirmar; los matices van después.',
+  e:'Ejemplo de registro: «¿Por qué la militarización redujo los homicidios en unos cantones y los aumentó en otros?»',
+  min:70, max:130, filas:4},
+
+ {id:'p02', t:'2 · El problema empírico',
+  g:'Describa el fenómeno que lo intriga con los datos mínimos que lo vuelven un problema real: magnitud, variación, cambio en el tiempo. Un problema de investigación no es un tema; es una variación que pide explicación.',
+  e:'Qué ocurre, dónde, desde cuándo, con qué magnitud y qué contraste lo hace llamativo.',
+  min:130, max:200, filas:6},
+
+ {id:'p03', t:'3 · El estado de la cuestión',
+  g:'A qué conversación académica se suma. No haga un listado ni un inventario de autores: identifique dos o tres posiciones y muestre qué explica cada una. Escriba en términos de argumentos, no de personas.',
+  e:'«Una primera línea sostiene que X… Una segunda atribuye el fenómeno a Y… Ambas asumen que Z.»',
+  min:170, max:250, filas:7},
+
+ {id:'p04', t:'4 · El vacío y su aporte específico',
+  g:'Qué sabremos al terminar su investigación que hoy no sabemos. No basta con decir «no se ha estudiado»: argumente por qué el vacío importa y qué supuesto de la literatura pone usted a prueba.',
+  e:'«Esa literatura no explica los casos en que… Este trabajo muestra que…»',
+  min:130, max:200, filas:6},
+
+ {id:'p05', t:'5 · Argumento o hipótesis',
+  g:'Su respuesta tentativa a la pregunta del párrafo 1, enunciada como una relación entre conceptos y con un mecanismo que la haga plausible. Si su trabajo no es hipotético-deductivo, enuncie igual la proposición que organiza la indagación.',
+  e:'«Sostengo que A incide sobre B porque…»',
+  min:110, max:180, filas:5},
+
+ {id:'p06', t:'6 · Selección y delimitación del caso',
+  g:'Qué caso o casos, con qué criterio y por qué esos y no otros. Delimite en el espacio y en el tiempo, y justifique los cortes. Si compara, explique qué iluminan las similitudes y las diferencias.',
+  e:'«Analizo los 221 cantones del Ecuador entre 2014 y 2025, porque…»',
+  min:110, max:180, filas:5},
+
+ {id:'p07', t:'7 · Datos y fuentes',
+  g:'Qué información usará, quién la produce, cómo accederá a ella y qué hará si no la obtiene. Nombre los archivos, los registros, las bases o los entrevistados: la mayoría de las propuestas fracasan porque el lector no logra imaginar qué hará el investigador.',
+  e:'Nombre propio de cada fuente, cobertura, unidad de observación y plan alternativo.',
+  min:130, max:210, filas:6},
+
+ {id:'p08', t:'8 · Estrategia de análisis',
+  g:'Cómo pasará de los datos a la respuesta. «Analizaré la relación entre x e y» no describe ninguna operación. Especifique la técnica, cómo se mide cada concepto y por qué ese procedimiento es el mejor ataque posible al problema, no solo uno entre varios.',
+  e:'Operacionalización de cada concepto + técnica + por qué esa técnica responde a la pregunta.',
+  min:160, max:250, filas:7},
+
+ {id:'p09', t:'9 · Validez: cómo sabría que se equivocó',
+  g:'Qué resultado refutaría su argumento y qué explicaciones rivales podría confundirse con el suyo. Diga también a qué prueba de validez se compromete. Este párrafo distingue una investigación de una ilustración de la conclusión ya decidida.',
+  e:'«Mi argumento sería falso si… La explicación rival más seria es… La descarto mediante…»',
+  min:90, max:160, filas:5},
+
+ {id:'p10', t:'10 · Relevancia: ¿por qué vale la pena saberlo?',
+  g:'Para quién es útil este conocimiento y por qué. La urgencia coyuntural no basta por sí sola: muestre que el caso abre una ventana a un problema más duradero, teórico o público.',
+  e:'Un aporte a la discusión académica y uno al debate público o de política.',
+  min:90, max:150, filas:5},
+
+ {id:'p11', t:'11 · Cronograma y producto final',
+  g:'Qué entregará y cuándo. Indique las etapas desde hoy hasta la defensa, con fechas, y el producto esperado (tesina, artículo, capítulo) y su destinatario.',
+  e:'Tres o cuatro hitos con mes, y el producto comprometido.',
+  min:70, max:130, filas:4}
+];
+
+/* ---------- Criterios de la rúbrica ---------- */
+const CRITERIOS = [
+ {id:'c1', n:'1. Pregunta y problema', p:'Párrafos 1 y 2',
+  d:['La pregunta no se identifica, es retórica o solo nombra un tema.',
+     'Hay pregunta, pero es tan amplia o tan obvia que admite cualquier respuesta.',
+     'Pregunta clara y no obvia; el problema empírico está descrito pero con poca evidencia de su magnitud o variación.',
+     'Pregunta clara, discutible y delimitada; el problema se sostiene en una variación documentada que pide explicación.']},
+ {id:'c2', n:'2. Estado de la cuestión', p:'Párrafo 3',
+  d:['Listado de autores o ausencia de literatura pertinente.',
+     'Se mencionan trabajos, pero no se organizan en posiciones ni se discute lo que sostienen.',
+     'Se identifican posiciones y sus argumentos; falta precisión en alguna o en su pertinencia para el caso.',
+     'Dos o tres posiciones bien reconstruidas como argumentos, con el supuesto compartido que el trabajo va a interrogar.']},
+ {id:'c3', n:'3. Vacío y aporte', p:'Párrafo 4',
+  d:['No se enuncia qué se aprenderá que hoy no se sabe.',
+     'El aporte se justifica solo porque «no se ha estudiado» el caso.',
+     'Se identifica un vacío plausible; el aporte está enunciado pero de forma general.',
+     'El vacío se argumenta frente a la literatura y el aporte es específico y verificable.']},
+ {id:'c4', n:'4. Argumento o hipótesis', p:'Párrafo 5',
+  d:['No hay respuesta tentativa, o es una descripción.',
+     'Hay una afirmación, pero sin relación clara entre conceptos ni mecanismo.',
+     'Relación entre conceptos enunciada; el mecanismo es implícito o débil.',
+     'Relación clara, falsable y con un mecanismo explícito que la hace plausible.']},
+ {id:'c5', n:'5. Caso y delimitación', p:'Párrafo 6',
+  d:['No se delimita el caso en el espacio ni en el tiempo.',
+     'Se delimita, pero no se justifica el criterio de selección.',
+     'Delimitación y justificación presentes; los cortes temporales o la comparación quedan poco argumentados.',
+     'Caso delimitado y justificado teóricamente; los cortes y, si compara, la lógica de comparación son explícitos.']},
+ {id:'c6', n:'6. Datos y fuentes', p:'Párrafo 7',
+  d:['No se sabe con qué información se trabajará.',
+     'Las fuentes se nombran de manera genérica («datos oficiales», «entrevistas»).',
+     'Fuentes identificadas con nombre propio; falta claridad sobre acceso, cobertura o plan alternativo.',
+     'Fuentes, acceso, cobertura y unidad de observación especificados, con alternativa si el acceso falla.']},
+ {id:'c7', n:'7. Estrategia de análisis', p:'Párrafo 8',
+  d:['No se describe ninguna operación de investigación reconocible.',
+     'Se nombra una técnica, pero no cómo se mide cada concepto ni por qué esa técnica.',
+     'Técnica y operacionalización presentes; falta el argumento de por qué es el mejor ataque al problema.',
+     'Operaciones, medición y justificación metodológica encadenadas con la pregunta.']},
+ {id:'c8', n:'8. Validez, relevancia y forma', p:'Párrafos 9 a 12',
+  d:['No hay criterio de refutación; la redacción impide seguir el argumento; bibliografía ausente o insuficiente.',
+     'Se afirma la relevancia, pero no hay prueba de validez ni explicaciones rivales; bibliografía incompleta.',
+     'Hay criterio de refutación y relevancia argumentada; la prosa o la bibliografía presentan fallas menores.',
+     'Refutación y rivales explícitos, relevancia argumentada, prosa clara sin jerga, cronograma realista y bibliografía pertinente y completa.']}
+];
+
+/* ---------- Render ---------- */
+const $ = id => document.getElementById(id);
+const palabras = s => (s.trim().match(/\S+/g)||[]).length;
+
+$('campos').innerHTML = CAMPOS.map(c=>`
+  <div class="campo">
+    <h3>${c.t}</h3>
+    <p class="guia">${c.g}</p>
+    <p class="ej">${c.e}</p>
+    <textarea id="${c.id}" rows="${c.filas}" data-min="${c.min}" data-max="${c.max}"></textarea>
+    <div class="meta"><span id="m-${c.id}">0 palabras</span><span>sugerido: ${c.min}–${c.max} palabras</span></div>
+  </div>`).join('');
+
+const ETQ = ['Insuficiente','En desarrollo','Competente','Sobresaliente'];
+
+$('criterios').innerHTML = CRITERIOS.map(c=>`
+  <div class="crit">
+    <h3>${c.n}</h3>
+    <p class="peso">${c.p} · marque el nivel que describe la propuesta</p>
+    <div class="niveles">
+      ${c.d.map((d,i)=>`<div class="niv" data-c="${c.id}" data-v="${i+1}" onclick="marcar('${c.id}',${i+1})">
+        <span class="num">${i+1}</span><span class="et">${ETQ[i]}</span><span class="tx">${d}</span></div>`).join('')}
+    </div>
+    <textarea id="j-${c.id}" rows="3" placeholder="Justificación: ¿qué dice exactamente la propuesta que sustenta este nivel? ¿Qué cambiaría usted?"></textarea>
+    <div class="meta"><span id="m-j-${c.id}">0 palabras</span><span>mínimo 30 palabras</span></div>
+  </div>`).join('');
+
+/* ---------- Pauta del docente ---------- */
+const PAUTA = [
+ {id:'d1', n:'1. Precisión del diagnóstico', w:2,
+  g:'¿El nivel asignado corresponde a lo que efectivamente dice la propuesta? Se penaliza tanto la indulgencia (todo 4) como la dureza sin fundamento.',
+  d:['Las puntuaciones no guardan relación con el texto evaluado; califica la persona, no la propuesta.',
+     'Diagnóstico parcialmente acertado, con uno o dos criterios claramente mal ubicados.',
+     'Diagnóstico acertado en casi todos los criterios; alguna diferencia defendible de un nivel.',
+     'Diagnóstico acertado y discriminante: distingue con fundamento lo logrado de lo pendiente.']},
+ {id:'d2', n:'2. Evidencia en la justificación', w:1.5,
+  g:'¿Cita o parafrasea el pasaje concreto que sustenta el nivel, o se queda en una impresión general?',
+  d:['Justificaciones ausentes o genéricas («está bien», «falta profundidad»).',
+     'Alude al contenido, pero sin anclarlo en párrafos o formulaciones específicas.',
+     'La mayoría de las justificaciones remiten a pasajes identificables.',
+     'Cada nivel se sostiene en evidencia textual precisa del documento evaluado.']},
+ {id:'d3', n:'3. Utilidad de las sugerencias', w:1.5,
+  g:'¿El autor sabría qué hacer mañana con lo que recibió?',
+  d:['No hay sugerencias, o son imposibles de ejecutar.',
+     'Sugerencias correctas pero vagas («precisar la pregunta»).',
+     'Sugerencias concretas en la mayoría de los criterios.',
+     'Sugerencias accionables y jerarquizadas: señala qué corregir primero y cómo.']},
+ {id:'d4', n:'4. Cobertura y equilibrio', w:1,
+  g:'¿Cubrió los ocho criterios y la síntesis final, y reconoce fortalezas además de problemas?',
+  d:['Evaluación incompleta: criterios sin marcar o sin justificar.',
+     'Completa, pero desbalanceada: solo señala fallas o solo elogios.',
+     'Completa y equilibrada, con alguna sección tratada superficialmente.',
+     'Completa, equilibrada y con una síntesis que jerarquiza correctamente el problema principal.']},
+ {id:'d5', n:'5. Forma y tono', w:1,
+  g:'Prosa clara, registro profesional, crítica al argumento y no a la persona.',
+  d:['Tono descalificador o redacción que impide entender la observación.',
+     'Registro aceptable con descuidos de redacción o juicios innecesarios.',
+     'Prosa clara y tono profesional, con deslices menores.',
+     'Prosa precisa y tono colegiado: exigente con el argumento, respetuoso con el autor.']}
+];
+const pauta = {};
+
+$('pauta').innerHTML = PAUTA.map(c=>`
+  <div class="crit">
+    <h3>${c.n} <span style="font-weight:normal;font-size:13px;color:#777f8d">· hasta ${String(c.w).replace('.',',')} puntos</span></h3>
+    <p class="peso">${c.g}</p>
+    <div class="niveles">
+      ${c.d.map((d,i)=>`<div class="niv" data-c="${c.id}" data-v="${i+1}" onclick="marcarP('${c.id}',${i+1})">
+        <span class="num">${i+1}</span><span class="et">${ETQ[i]}</span><span class="tx">${d}</span></div>`).join('')}
+    </div>
+    <textarea id="o-${c.id}" rows="2" placeholder="Observación para el estudiante (opcional)"></textarea>
+  </div>`).join('');
+
+function marcarP(c,v){
+  pauta[c]=v;
+  document.querySelectorAll(`.niv[data-c="${c}"]`).forEach(n=>
+    n.classList.toggle('sel', +n.dataset.v===v));
+  guardar(); refrescar();
+}
+function notaPauta(){
+  let t=0; PAUTA.forEach(c=>{ if(pauta[c.id]) t += (pauta[c.id]-1)/3 * c.w; });
+  return t;
+}
+
+/* ---------- Estado ---------- */
+const notas = {};
+let panel = 1;
+
+function marcar(c,v){
+  notas[c]=v;
+  document.querySelectorAll(`.niv[data-c="${c}"]`).forEach(n=>
+    n.classList.toggle('sel', +n.dataset.v===v));
+  guardar(); refrescar();
+}
+
+function tab(n){
+  panel=n;
+  [1,2,3].forEach(i=>{
+    $('p'+i).classList.toggle('on', n===i);
+    $('t'+i).classList.toggle('on', n===i);
+  });
+  $('btnCopiar').textContent = n===1 ? 'Copiar propuesta a Word'
+    : (n===2 ? 'Copiar evaluación a Word' : 'Copiar pauta a Word');
+  refrescar();
+}
+
+function refrescar(){
+  let total=0;
+  CAMPOS.forEach(c=>{
+    const n=palabras($(c.id).value); total+=n;
+    const m=$('m-'+c.id);
+    m.textContent = n+' palabras';
+    m.className = n===0 ? '' : (n<c.min||n>c.max ? 'mal' : 'ok');
+  });
+  const refs = $('biblio').value.split('\n').filter(l=>l.trim().length>5).length;
+  $('m-biblio').textContent = refs+' referencia'+(refs===1?'':'s');
+  $('m-biblio').className = refs>=10 ? 'ok' : (refs===0?'':'mal');
+
+  let pts=0, hechos=0;
+  CRITERIOS.forEach(c=>{
+    if(notas[c.id]){pts+=notas[c.id];hechos++;}
+    const n=palabras($('j-'+c.id).value), m=$('m-j-'+c.id);
+    m.textContent=n+' palabras'; m.className = n===0?'':(n<30?'mal':'ok');
+  });
+  $('total').textContent=pts;
+  $('nota').textContent=(pts/32*7).toFixed(1).replace('.',',');
+  const sin=palabras($('sintesis').value);
+  $('m-sintesis').textContent=sin+' palabras';
+  $('m-sintesis').className = sin===0?'':(sin<80?'mal':'ok');
+  $('faltan').textContent = hechos<8 ? `Faltan ${8-hechos} criterio(s) por marcar.` : '';
+
+  const np = notaPauta(), hechosP = PAUTA.filter(c=>pauta[c.id]).length;
+  $('p-nota').textContent = np.toFixed(1).replace('.',',');
+  $('p-faltan').textContent = hechosP<PAUTA.length ? `Faltan ${PAUTA.length-hechosP} criterio(s) por marcar.` : '';
+
+  if(panel===3){
+    $('estado').innerHTML = `Pauta del docente: <b>${hechosP}</b>/${PAUTA.length} criterios · nota <b>${np.toFixed(1).replace('.',',')}</b>/7`;
+  } else if(panel===1){
+    const pag=((total+refs*22)/350+0.4).toFixed(1);
+    $('estado').innerHTML = `Propuesta: <b>${total}</b> palabras · ≈ <b>${pag.replace('.',',')}</b> páginas `+
+      (total>1900 ? '<span style="color:#ffb3a0">— excede el límite, recorte</span>'
+                  : '<span style="color:#9fe0b8">— dentro del límite (&lt; 5 páginas)</span>');
+  } else {
+    $('estado').innerHTML = `Evaluación: <b>${hechos}</b>/8 criterios marcados · puntaje <b>${pts}</b>/32`;
+  }
+}
+
+/* ---------- Guardado local ---------- */
+function ids(){ return [...CAMPOS.map(c=>c.id),'autor','titulo','biblio','evaluador','evaluado','sintesis',
+  ...CRITERIOS.map(c=>'j-'+c.id),
+  'p-estudiante','p-propuesta','p-coment', ...PAUTA.map(c=>'o-'+c.id)]; }
+
+function guardar(){
+  try{
+    const d={notas,pauta};
+    ids().forEach(i=>d[i]=$(i).value);
+    localStorage.setItem('propuesta-taller', JSON.stringify(d));
+  }catch(e){}
+}
+function cargar(){
+  try{
+    const d=JSON.parse(localStorage.getItem('propuesta-taller')||'{}');
+    ids().forEach(i=>{ if(d[i]!=null) $(i).value=d[i]; });
+    Object.assign(notas, d.notas||{});
+    Object.keys(notas).forEach(c=>marcar(c,notas[c]));
+    Object.assign(pauta, d.pauta||{});
+    Object.keys(pauta).forEach(c=>marcarP(c,pauta[c]));
+  }catch(e){}
+}
+function limpiar(){
+  if(!confirm('Esto borra todo lo escrito en este navegador. ¿Continuar?')) return;
+  ids().forEach(i=>$(i).value='');
+  Object.keys(notas).forEach(k=>delete notas[k]);
+  Object.keys(pauta).forEach(k=>delete pauta[k]);
+  document.querySelectorAll('.niv.sel').forEach(td=>td.classList.remove('sel'));
+  try{localStorage.removeItem('propuesta-taller')}catch(e){}
+  refrescar();
+}
+
+/* ---------- Copiar a Word ---------- */
+const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const parrafos = s => esc(s).split(/\n+/).filter(x=>x.trim())
+  .map(x=>`<p style="text-align:justify;margin:0 0 10pt">${x}</p>`).join('');
+
+function htmlPropuesta(){
+  let h = `<div style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5">`;
+  h += `<h1 style="font-size:14pt;text-align:center;margin:0 0 4pt">${esc($('titulo').value)||'[Título provisional]'}</h1>`;
+  h += `<p style="text-align:center;margin:0 0 18pt">${esc($('autor').value)||'[Autor/a]'} · Taller de tesina, FLACSO Ecuador</p>`;
+  CAMPOS.forEach(c=>{
+    h += `<h2 style="font-size:12pt;margin:14pt 0 6pt">${esc(c.t.replace(/^\d+ · /,''))}</h2>`;
+    h += parrafos($(c.id).value) || '<p style="color:#888">[pendiente]</p>';
+  });
+  h += `<h2 style="font-size:12pt;margin:14pt 0 6pt">Bibliografía preliminar</h2>`;
+  h += esc($('biblio').value).split(/\n+/).filter(x=>x.trim())
+        .map(x=>`<p style="margin:0 0 6pt;text-indent:-28pt;padding-left:28pt">${x}</p>`).join('');
+  return h+'</div>';
+}
+
+function htmlEvaluacion(){
+  let h = `<div style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.4">`;
+  h += `<h1 style="font-size:14pt;margin:0 0 4pt">Evaluación entre pares · Propuesta de investigación</h1>`;
+  h += `<p style="margin:0 0 14pt">Evaluador/a: ${esc($('evaluador').value)||'[—]'} · Propuesta de: ${esc($('evaluado').value)||'[—]'}</p>`;
+  h += `<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:11pt">
+        <tr style="background:#eef1f5"><th align="left">Criterio</th><th>Nivel</th><th align="left">Descriptor marcado</th><th align="left">Justificación</th></tr>`;
+  let pts=0;
+  CRITERIOS.forEach(c=>{
+    const v=notas[c.id]||0; pts+=v;
+    h += `<tr><td width="22%">${esc(c.n)}<br><span style="font-size:9pt;color:#666">${esc(c.p)}</span></td>
+          <td align="center" width="8%"><b>${v||'—'}</b>/4</td>
+          <td width="34%">${v?'<b>'+ETQ[v-1]+'.</b> '+esc(c.d[v-1]):'<i>sin nivel marcado</i>'}</td>
+          <td width="36%">${esc($('j-'+c.id).value)||'[sin justificación]'}</td></tr>`;
+  });
+  h += `</table><p style="margin:12pt 0"><b>Puntaje total: ${pts}/32 · Nota equivalente sobre 7: ${(pts/32*7).toFixed(1).replace('.',',')}</b></p>`;
+  h += `<h2 style="font-size:12pt;margin:12pt 0 6pt">Síntesis para el autor/a</h2>`;
+  h += parrafos($('sintesis').value) || '<p>[pendiente]</p>';
+  return h+'</div>';
+}
+
+function htmlPauta(){
+  let h = `<div style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.4">`;
+  h += `<h1 style="font-size:14pt;margin:0 0 4pt">Calificación de la evaluación entre pares</h1>`;
+  h += `<p style="margin:0 0 14pt">Estudiante: ${esc($('p-estudiante').value)||'[—]'} · Propuesta revisada: ${esc($('p-propuesta').value)||'[—]'}</p>`;
+  h += `<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:11pt">
+        <tr style="background:#eef1f5"><th align="left">Criterio</th><th>Nivel</th><th>Puntos</th><th align="left">Descriptor marcado</th><th align="left">Observación</th></tr>`;
+  PAUTA.forEach(c=>{
+    const v = pauta[c.id]||0, p = v ? ((v-1)/3*c.w) : 0;
+    h += `<tr><td width="20%">${esc(c.n)}</td><td align="center" width="7%">${v?v+'/4':'—'}</td>
+          <td align="center" width="12%">${p.toFixed(2).replace('.',',')} / ${String(c.w).replace('.',',')}</td>
+          <td width="35%">${v?'<b>'+ETQ[v-1]+'.</b> '+esc(c.d[v-1]):'<i>sin nivel marcado</i>'}</td>
+          <td width="26%">${esc($('o-'+c.id).value)||''}</td></tr>`;
+  });
+  h += `</table><p style="margin:12pt 0"><b>Nota: ${notaPauta().toFixed(1).replace('.',',')} / 7</b></p>`;
+  h += `<h2 style="font-size:12pt;margin:12pt 0 6pt">Comentario del docente</h2>`;
+  h += parrafos($('p-coment').value) || '<p>[—]</p>';
+  return h+'</div>';
+}
+
+function texto(html){
+  const d=document.createElement('div'); d.innerHTML=html.replace(/<\/p>/g,'</p>\n');
+  return d.textContent.replace(/\n{3,}/g,'\n\n').trim();
+}
+
+async function copiar(){
+  const html = panel===1 ? htmlPropuesta() : (panel===2 ? htmlEvaluacion() : htmlPauta());
+  const plano = texto(html);
+  try{
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html],{type:'text/html'}),
+      'text/plain': new Blob([plano],{type:'text/plain'})
+    })]);
+    aviso('Copiado. Abra Word y pegue con Ctrl+V.');
+  }catch(e){
+    const d=document.createElement('div');
+    d.contentEditable=true; d.innerHTML=html;
+    d.style.cssText='position:fixed;left:-9999px;top:0;';
+    document.body.appendChild(d);
+    const r=document.createRange(); r.selectNodeContents(d);
+    const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(err){}
+    s.removeAllRanges(); d.remove();
+    aviso(ok?'Copiado. Abra Word y pegue con Ctrl+V.':'No se pudo copiar: seleccione el texto manualmente.');
+  }
+}
+function aviso(t){
+  const el=$('toast'); el.textContent=t; el.classList.add('on');
+  setTimeout(()=>el.classList.remove('on'),2600);
+}
+
+document.addEventListener('input', ()=>{guardar();refrescar();});
+cargar(); refrescar();
+</script>
+</body>
+</html>
