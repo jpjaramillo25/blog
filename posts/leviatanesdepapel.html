@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leviatanes de papel — Juan Pablo Jaramillo-Ramón</title>
+<meta name="author" content="Juan Pablo Jaramillo-Ramón">
+<meta name="description" content="Por qué la capacidad administrativa y legal reduce los homicidios en América Latina, y la coercitiva y la extractiva no. Evidencia de 18 países entre 1997 y 2020.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14233f;
+    --navy-soft:#2c3f63;
+    --amber:#b8860b;
+    --amber-light:#e8a33d;
+    --ink:#1d2129;
+    --muted:#5f6672;
+    --rule:#e3e1dc;
+    --paper:#fbfaf7;
+    --panel:#f3f1ec;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:18px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+  header.post{padding:72px 0 40px;border-bottom:1px solid var(--rule);}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:28px;
+  }
+  .eyebrow span{color:var(--muted);}
+  h1{
+    font-family:'Libre Baskerville',Georgia,serif;
+    font-weight:700;
+    font-size:clamp(32px,5.2vw,46px);
+    line-height:1.18;
+    letter-spacing:-.01em;
+    color:var(--navy);
+    margin:0 0 14px;
+  }
+  h1 em{display:block;font-weight:400;font-size:.62em;line-height:1.35;color:var(--navy-soft);margin-top:14px;}
+  .byline{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    line-height:1.9;
+    color:var(--muted);
+    margin-top:26px;
+  }
+  .byline a{color:var(--navy-soft);}
+  .keyfigures{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    margin:48px 0 8px;
+  }
+  .kf{background:var(--panel);padding:22px 20px;}
+  .kf .n{
+    font-family:'Libre Baskerville',Georgia,serif;
+    font-size:30px;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.1;
+    display:block;
+  }
+  .kf .l{font-size:13px;line-height:1.5;color:var(--muted);margin-top:9px;display:block;}
+  .download{
+    border:1px solid var(--rule);
+    background:var(--panel);
+    padding:26px 28px;
+    margin:40px 0 0;
+  }
+  .download h3{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:0 0 16px;
+  }
+  .dl-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
+  .dl-btn{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    text-decoration:none;
+    padding:11px 18px;
+    border:1px solid var(--navy);
+    color:var(--navy);
+    background:#fff;
+    transition:background .15s,color .15s;
+  }
+  .dl-btn:hover{background:var(--navy);color:#fff;}
+  .dl-btn.primary{background:var(--navy);color:#fff;}
+  .dl-btn.primary:hover{background:var(--navy-soft);}
+  .dl-note{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0;}
+  .dl-note code{font-family:'JetBrains Mono',monospace;font-size:12px;}
+  section{margin:56px 0;}
+  h2{
+    font-family:'Libre Baskerville',Georgia,serif;
+    font-size:24px;
+    font-weight:700;
+    line-height:1.3;
+    color:var(--navy);
+    margin:0 0 20px;
+    padding-top:4px;
+  }
+  h2 .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    font-weight:500;
+    color:var(--amber);
+    display:block;
+    margin-bottom:10px;
+    letter-spacing:.08em;
+  }
+  p{margin:0 0 20px;}
+  blockquote{
+    margin:30px 0;
+    padding:4px 0 4px 24px;
+    border-left:3px solid var(--amber-light);
+    font-family:'Libre Baskerville',Georgia,serif;
+    font-size:17.5px;
+    line-height:1.65;
+    color:var(--navy-soft);
+    font-style:italic;
+  }
+  blockquote p{margin:0;}
+  figure{margin:40px 0;}
+  figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--rule);}
+  figcaption{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:12px;}
+  figcaption b{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--navy);
+    font-weight:500;
+    display:block;
+    margin-bottom:5px;
+  }
+  .tablewrap{overflow-x:auto;margin:34px 0;}
+  table{border-collapse:collapse;width:100%;font-size:15px;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;}
+  th{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:500;
+    border-bottom:1px solid var(--navy);
+  }
+  td.num{font-family:'JetBrains Mono',monospace;font-size:14px;white-space:nowrap;}
+  .verdict-si{color:var(--navy);font-weight:600;}
+  .verdict-no{color:#9a3b24;font-weight:600;}
+  .note{
+    background:var(--panel);
+    border:1px solid var(--rule);
+    padding:26px 28px;
+    margin:52px 0 0;
+    font-size:15.5px;
+    line-height:1.68;
+  }
+  .note h3{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:0 0 14px;
+  }
+  .note p{margin:0 0 14px;}
+  .note p:last-child{margin:0;}
+  .note .legalese{font-size:13px;line-height:1.6;color:var(--muted);}
+  footer.post{
+    border-top:1px solid var(--rule);
+    margin-top:64px;
+    padding:30px 0 72px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    line-height:2;
+    color:var(--muted);
+  }
+  footer.post a{color:var(--navy-soft);}
+  a{color:var(--navy);text-decoration-color:var(--amber-light);text-underline-offset:3px;}
+  @media (max-width:600px){
+    body{font-size:17px;}
+    header.post{padding:48px 0 32px;}
+    section{margin:44px 0;}
+  }
+</style>
+</head>
+<body>
+<article class="wrap">
+
+<header class="post">
+  <div class="eyebrow">Artículo académico <span>· América Latina · Seguridad &amp; violencia · Diciembre 2026</span></div>
+  <h1>Leviatanes de papel
+    <em>Por qué la capacidad administrativa y legal reduce los homicidios en América Latina, y la militar y la fiscal no</em>
+  </h1>
+  <div class="byline">
+    Versión en español de “Homicidal Violence and State Capacity in Latin America: The Story of the Paper Leviathans”,<br>
+    publicado en <em>Crime, Law and Social Change</em> 84(1), art. 29 (2026).<br>
+    Con Carolina Curvale · 18 países · 1997–2020 · Fuentes: Banco Mundial, CEPAL, SWIID, UCDP, Maddison Project.
+  </div>
+
+  <div class="keyfigures">
+    <div class="kf"><span class="n">18</span><span class="l">países latinoamericanos en un panel de 1997 a 2020</span></div>
+    <div class="kf"><span class="n">4</span><span class="l">dimensiones de capacidad estatal: coercitiva, extractiva, administrativa y legal</span></div>
+    <div class="kf"><span class="n">−0,94</span><span class="l">efecto de la capacidad administrativa sobre el log de la tasa de homicidios (efectos fijos)</span></div>
+    <div class="kf"><span class="n">0</span><span class="l">especificaciones en que la capacidad coercitiva reduce los homicidios de forma consistente</span></div>
+  </div>
+
+  <div class="download">
+    <h3>Descargar el artículo</h3>
+    <div class="dl-row">
+      <a class="dl-btn primary" href="https://rdcu.be/e9sPp">Leer gratis la versión publicada</a>
+      <a class="dl-btn" href="https://drive.google.com/file/d/123kKIPX1JhQAT0ZYHXki_Q_UMzd7r4Os/view" target="_blank" rel="noopener">Leer o descargar el manuscrito (PDF)</a>
+      <a class="dl-btn" href="https://doi.org/10.1007/s10611-026-10273-6">Ver en la revista (DOI)</a>
+    </div>
+    <p class="dl-note">El primer enlace abre la versión publicada completa, de lectura gratuita, mediante SharedIt de Springer Nature. El PDF que se descarga aquí es el manuscrito enviado (<em>preprint</em>), anterior a la revisión por pares y a la edición de la revista: los resultados finales pueden diferir y la versión citable es la de registro.</p>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">01</span>Un Estado que parece fuerte y no funciona</h2>
+  <p>En septiembre de 2022 <em>The Telegraph</em> describió una cancha de cemento al norte de Pascuales, en Guayaquil, donde cada tarde se reunían niños de hasta diez años a aprender a matar. La escena obliga a preguntar qué empuja a un adolescente a buscar trabajo como sicario antes que un empleo legal, y la respuesta rara vez está solo en su barrio: está en el tipo de Estado que lo rodea.</p>
+  <p>América Latina es la región más violenta del mundo sin estar en guerra, y el relato habitual atribuye esa violencia a la pobreza, a la desigualdad o al narcotráfico. El artículo parte de otra hipótesis: la violencia homicida de la región se explica, en buena medida, por el fracaso en construir Estados modernos. Lo que quedó en su lugar son <em>Leviatanes de papel</em> —la expresión es de Centeno y Ferraro—: Estados que parecen robustos en el organigrama y en la norma, pero que no cumplen lo que prometen.</p>
+  <blockquote><p>Sostenemos que la capacidad estatal explica buena parte de la variación en las tasas de homicidio de la región, y que no todas sus dimensiones pesan lo mismo.</p></blockquote>
+</section>
+
+<section>
+  <h2><span class="num">02</span>Cuatro capacidades, cuatro hipótesis</h2>
+  <p>La capacidad estatal no es un bloque. Siguiendo a Hanson y Sigman y a Hendrix, se distinguen cuatro dimensiones que, además, se acumulan en secuencia histórica. La <strong>coercitiva</strong> es el monopolio de la fuerza y el control del territorio; es la base sobre la que se construye todo lo demás, pero sostenerla cuesta dinero. La <strong>extractiva</strong> es la capacidad de recaudar: financia el aparato coercitivo y, según Tilly, es lo que la guerra forzó a desarrollar a los Estados europeos. La <strong>administrativa</strong> es la burocracia que organiza y entrega servicios. Y la <strong>legal</strong> institucionaliza y legitima a las tres anteriores mediante reglas impersonales y predecibles.</p>
+  <figure>
+    <svg viewBox="0 0 740 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Las cuatro dimensiones de la capacidad estatal en secuencia: coercitiva, extractiva, administrativa y legal">
+      <g font-family="Inter, sans-serif">
+        <rect x="14" y="48" width="160" height="72" rx="3" fill="#eef0f3" stroke="#c8cdd6"/>
+        <text x="94" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#14233f">Coercitiva</text>
+        <text x="94" y="99" text-anchor="middle" font-size="12" fill="#5f6672">Monopolio de la fuerza</text>
+        <rect x="200" y="48" width="160" height="72" rx="3" fill="#eef0f3" stroke="#c8cdd6"/>
+        <text x="280" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#14233f">Extractiva</text>
+        <text x="280" y="99" text-anchor="middle" font-size="12" fill="#5f6672">Recaudación fiscal</text>
+        <rect x="386" y="48" width="160" height="72" rx="3" fill="#1e3a5f" stroke="#1e3a5f"/>
+        <text x="466" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Administrativa</text>
+        <text x="466" y="99" text-anchor="middle" font-size="12" fill="#d7dee8">Burocracia y servicios</text>
+        <rect x="572" y="48" width="160" height="72" rx="3" fill="#1e3a5f" stroke="#1e3a5f"/>
+        <text x="652" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Legal</text>
+        <text x="652" y="99" text-anchor="middle" font-size="12" fill="#d7dee8">Imperio de la ley</text>
+        <path d="M176 84 L196 84" stroke="#8a9099" stroke-width="1.5" marker-end="url(#ar)"/>
+        <path d="M362 84 L382 84" stroke="#8a9099" stroke-width="1.5" marker-end="url(#ar)"/>
+        <path d="M548 84 L568 84" stroke="#8a9099" stroke-width="1.5" marker-end="url(#ar)"/>
+        <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#8a9099"/></marker></defs>
+        <text x="14" y="26" font-size="11.5" font-family="'JetBrains Mono', monospace" letter-spacing="1.2" fill="#b8860b">SECUENCIA ACUMULATIVA DE CONSTRUCCIÓN ESTATAL</text>
+        <text x="14" y="158" font-size="12.5" fill="#5f6672">Efecto sobre la tasa de homicidios:</text>
+        <text x="94" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#9a3b24">nulo</text>
+        <text x="280" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#9a3b24">nulo</text>
+        <text x="466" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a5f">reduce</text>
+        <text x="652" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a5f">reduce</text>
+      </g>
+    </svg>
+    <figcaption><b>Figura 1 · Las cuatro dimensiones de la capacidad estatal</b>Cada capacidad se apoya en la anterior: la coerción da control territorial, la extracción financia el aparato, la administración organiza los recursos y la ley institucionaliza el conjunto. Las dos últimas son las que muestran efectos consistentes sobre el homicidio.</figcaption>
+  </figure>
+  <p>De ahí se derivan cuatro hipótesis, una por dimensión: Estados con monopolio legítimo de la fuerza, con más recursos fiscales, con instituciones administrativas eficientes o con sistemas legales robustos y predecibles deberían registrar menos homicidios. El hallazgo del artículo es que solo dos de las cuatro sobreviven a los datos.</p>
+</section>
+
+<section>
+  <h2><span class="num">03</span>Qué se mide y cómo</h2>
+  <p>La variable dependiente es el logaritmo de la tasa de homicidios intencionales por cada 100.000 habitantes, en la definición de la Clasificación Internacional de Delitos con Fines Estadísticos, que excluye las muertes en conflicto armado, las autoinfligidas, las derivadas de intervenciones legales y las causadas por negligencia. El panel cubre 18 países entre 1997 y 2020, y es desbalanceado porque la serie tiene observaciones faltantes.</p>
+  <p>Cada capacidad se operacionaliza por separado: la coercitiva como porcentaje de personal militar en la población ocupada —con una especificación alternativa que usa gasto policial como porcentaje del PIB—, la extractiva como ingresos tributarios sobre el PIB, la administrativa mediante el índice de eficiencia gubernamental del Banco Mundial y la legal mediante el índice de Estado de derecho. Todas las variables independientes entran rezagadas un año y estandarizadas según el procedimiento de Gelman, y se agrupan en dos modelos para que ninguna pareja de capacidades con correlación superior a 0,50 comparta especificación.</p>
+  <p>Los controles cubren las explicaciones rivales de la literatura: bono demográfico juvenil, índice de Gini, mortalidad infantil como proxy de pobreza estructural, desarrollo humano, crecimiento económico, fragmentación étnica, conflictos armados internos y la designación anual de país productor o de tránsito de drogas. Cada modelo se estima por MCO, efectos aleatorios, efectos fijos y efectos fijos dobles, con errores estándar robustos, y luego por variables instrumentales.</p>
+</section>
+
+<section>
+  <h2><span class="num">04</span>Lo que reduce los homicidios: administración y ley</h2>
+  <p>La capacidad administrativa muestra un coeficiente negativo y significativo al 1% en las cuatro estimaciones, con valores que van de −0,476 en MCO a −0,939 en efectos fijos dobles. La capacidad legal se comporta igual. Son los únicos resultados que no cambian de signo ni pierden significancia al pasar de una especificación a otra.</p>
+  <p>Queda la objeción obvia: la violencia también erosiona al Estado, de modo que la relación podría correr en sentido contrario. Para eso el artículo recurre a dos instrumentos históricos: la antigüedad de las oficinas nacionales de estadística y censo —levantar censos obliga a construir burocracia, y esa burocracia precede por décadas a las tasas actuales— y el número de constituciones de cada país, como indicador de inestabilidad legal. Los coeficientes se mantienen negativos y significativos: −0,633 para la capacidad administrativa y entre −0,806 y −0,559 para la legal. Los instrumentos pasan las pruebas de Wu-Hausman y Sargan, con estadísticos F por encima de 10.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Dimensión</th><th>Indicador</th><th>MCO</th><th>Efectos fijos</th><th>Variables instrumentales</th><th>Veredicto</th></tr></thead>
+      <tbody>
+        <tr><td>Coercitiva</td><td>Personal militar sobre población ocupada</td><td class="num">0,151*</td><td class="num">−0,118 (ns)</td><td class="num">—</td><td class="verdict-no">Inconsistente</td></tr>
+        <tr><td>Extractiva</td><td>Ingresos tributarios sobre PIB</td><td class="num">0,138 (ns)</td><td class="num">0,133 (ns)</td><td class="num">—</td><td class="verdict-no">Sin efecto</td></tr>
+        <tr><td>Administrativa</td><td>Eficiencia gubernamental</td><td class="num">−0,476***</td><td class="num">−0,939***</td><td class="num">−0,633***</td><td class="verdict-si">Reduce</td></tr>
+        <tr><td>Legal</td><td>Estado de derecho</td><td class="num">−0,989***</td><td class="num">−0,806***</td><td class="num">−0,559***</td><td class="verdict-si">Reduce</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Entre los controles, solo dos se sostienen. El coeficiente de Gini es positivo y significativo, lo que respalda que la desigualdad alimenta la violencia. El bono demográfico juvenil aparece con signo negativo en la mayoría de modelos. El desarrollo humano, la mortalidad infantil, la fragmentación étnica, los conflictos internos y el narcotráfico cambian de signo o pierden significancia según la especificación: no son determinantes robustos del homicidio en la región una vez que se controla por lo que cada país es de manera estable.</p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>Lo que no funciona: fuerza y recaudación</h2>
+  <p>La capacidad coercitiva da un coeficiente positivo y significativo en MCO —0,151 en un modelo, 0,306 en el otro—, pero el signo se invierte y la significancia desaparece en cuanto se introducen efectos fijos. La especificación alternativa con gasto policial confirma la inconsistencia. En lenguaje llano: no hay evidencia de que más fuerza armada se traduzca en menos homicidios, y sí indicios de lo contrario en algunos contextos.</p>
+  <p>Hay dos lecturas, y ambas importan. La primera es de medición: el personal militar no captura capacidad policial, que es la relevante para la violencia civil. La segunda es sustantiva: fuerzas diseñadas para amenazas externas, desplegadas hacia adentro, desestabilizan los órdenes criminales existentes y desatan la competencia entre organizaciones rivales. México es el caso que más se cita; El Salvador se cita en sentido contrario, y conviene recordar que Costa Rica y Uruguay nunca militarizaron su seguridad interna.</p>
+  <p>La capacidad extractiva no es significativa en ninguna especificación. Recaudar más no reduce la violencia si el gasto se asigna mal o se filtra por la corrupción: el dinero importa por lo que compra, no por su volumen. Es un resultado incómodo para la secuencia clásica del <em>state-building</em>, que pone a la coerción y a la extracción como las herramientas primarias del poder estatal.</p>
+</section>
+
+<section>
+  <h2><span class="num">06</span>Qué implica para la política pública</h2>
+  <p>Las dos palancas que la región usa con más entusiasmo —el despliegue militar y la reforma tributaria— son precisamente las que no muestran efecto. Las que sí lo muestran son las menos visibles y las más lentas: profesionalizar la burocracia, dar estabilidad a las reglas, mejorar la eficacia judicial. No producen fotografías de operativos ni anuncios de campaña, y su rendimiento se mide en décadas.</p>
+  <p>Ahí está el problema político de fondo. Un gobierno que invierte en capacidad administrativa y legal cosecha resultados fuera de su período; uno que militariza los cosecha en la encuesta de la semana siguiente. Mientras el incentivo electoral premie lo segundo, el Leviatán seguirá siendo de papel.</p>
+</section>
+
+<section>
+  <h2><span class="num">07</span>Límites</h2>
+  <p>El panel es desbalanceado por datos faltantes de homicidios. Los índices de eficiencia gubernamental y Estado de derecho son compuestos: agregan dimensiones de gobernanza y algunos de sus subcomponentes podrían solaparse con la variable dependiente, aunque no existen subíndices desagregados de justicia penal con cobertura consistente para América Latina en este período. La medida de capacidad coercitiva no distingue lo militar de lo policial, y la extractiva ignora la economía informal, que en la región no es un detalle. Variables omitidas relevantes —eficacia policial, confianza ciudadana, independencia judicial— carecen de series comparables entre países para 1997–2020. Y aunque los instrumentos atienden parte del problema de endogeneidad, establecer causalidad de forma definitiva sigue siendo difícil cuando existen bucles de retroalimentación entre violencia y capacidad estatal.</p>
+</section>
+
+<section>
+  <h2><span class="num">08</span>Conclusión</h2>
+  <p>La contribución es doble. Empíricamente, el artículo ofrece una comparación regional de cuatro dimensiones de capacidad estatal frente a una misma variable dependiente, con instrumentos históricos que atienden la endogeneidad. Teóricamente, desplaza el eje del debate sobre construcción estatal: lo que separa a un Estado que contiene la violencia de otro que no lo hace no es el tamaño de su aparato coercitivo ni el de su recaudación, sino la calidad de su burocracia y la predictibilidad de sus reglas.</p>
+  <p>De allí se derivan preguntas que el diseño no alcanza a responder: ¿qué componentes concretos de la eficiencia administrativa hacen el trabajo, la continuidad del servicio civil o la coordinación intersectorial? ¿Cuánto tarda una mejora en la capacidad legal en reflejarse en la tasa de homicidios? ¿Se sostiene el patrón fuera de América Latina? Lo que la evidencia sí permite afirmar es la dirección del esfuerzo: los Estados que invierten en administración pública y en imperio de la ley son los que están en condiciones de dejar de ser Leviatanes de papel.</p>
+</section>
+
+<div class="note">
+  <h3>Nota metodológica y acceso</h3>
+  <p>Panel de 18 países latinoamericanos (Argentina, Bolivia, Brasil, Chile, Colombia, Costa Rica, Ecuador, El Salvador, Guatemala, Honduras, México, Nicaragua, Panamá, Paraguay, Perú, República Dominicana, Uruguay y Venezuela), 1997–2020; 315 observaciones en los modelos principales y 325–334 en los de variables instrumentales. Errores estándar robustos entre paréntesis en el artículo; *** p &lt; 0,01, ** p &lt; 0,05, * p &lt; 0,1. Los datos y el archivo do de STATA se publican como material suplementario del artículo.</p>
+  <p><strong>Artículo original:</strong> Jaramillo-Ramón, J. P., y Curvale, C. (2026). Homicidal violence and state capacity in Latin America: the story of the Paper Leviathans. <em>Crime, Law and Social Change</em>, 84(1), artículo 29. <a href="https://doi.org/10.1007/s10611-026-10273-6">doi.org/10.1007/s10611-026-10273-6</a></p>
+  <p class="legalese"><strong>Notice:</strong> This is the Submitted Manuscript (preprint) of the article: "Homicidal Violence and State Capacity in Latin America: the story of the Paper Leviathans" by Juan Pablo Jaramillo-Ramón and Carolina Curvale. This version has been shared by the authors in accordance with the publication agreement. It has not yet undergone peer review and is not the final published Version of Record. The definitive Version of Record is available in the journal <em>Crime, Law and Social Change</em> at: <a href="https://doi.org/10.1007/s10611-026-10273-6">https://doi.org/10.1007/s10611-026-10273-6</a>. Free Full-Text Access: you can also read the final published version for free via Springer Nature SharedIt at: <a href="https://rdcu.be/e9sPp">https://rdcu.be/e9sPp</a>.</p>
+</div>
+
+<footer class="post">
+  Autor: Juan Pablo Jaramillo-Ramón · ORCID: <a href="https://orcid.org/0000-0001-6161-4477">0000-0001-6161-4477</a> · <a href="https://jpjaramillo25.github.io/blog/">jpjaramillo25.github.io/blog/</a>
+</footer>
+
+</article>
+</body>
+</html>
