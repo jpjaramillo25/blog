@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La legislatura delegativa — Juan Pablo Jaramillo-Ramón</title>
+<meta name="author" content="Juan Pablo Jaramillo-Ramón">
+<meta name="description" content="Cómo una mayoría parlamentaria puede operar como extensión de la voluntad presidencial sin romper una sola regla. Un modelo secuencial de erosión democrática parlamentaria aplicado a la Asamblea Nacional del Ecuador, 2025-2026.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --display:'Cormorant Garamond',serif;
+  --body:'Outfit',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --accent:#8a6d1f;
+  --bg:#faf8f4;
+  --text:#1a1814;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;transition:opacity .2s}
+a:hover{opacity:.8}
+::selection{background:rgba(138,109,31,.3)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:rgba(138,109,31,.3);border-radius:3px}
+
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0)}10%{transform:translate(-5%,-10%)}30%{transform:translate(3%,5%)}50%{transform:translate(-8%,2%)}70%{transform:translate(5%,-5%)}90%{transform:translate(-3%,8%)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrow{from{width:0}to{width:64px}}
+
+.accent-line{height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5}
+.container{max-width:800px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+
+header{padding:72px 0 44px}
+.overline{display:flex;align-items:center;gap:12px;margin-bottom:24px;animation:fadeIn .6s ease .1s both}
+.overline-bar{width:64px;height:1.5px;background:var(--accent);animation:lineGrow .8s ease .3s both}
+.overline-text{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,7.5vw,54px);line-height:1.06;letter-spacing:-.02em;animation:fadeIn .7s ease .15s both}
+h1 .accent{color:var(--accent)}
+.deck{font-family:var(--display);font-style:italic;font-size:clamp(19px,3.4vw,24px);line-height:1.4;color:rgba(26,24,20,.72);margin-top:16px;max-width:640px;animation:fadeIn .7s ease .25s both}
+.journal-note{font-size:14.5px;line-height:1.7;color:rgba(26,24,20,.62);font-weight:300;margin-top:24px;max-width:620px;animation:fadeIn .7s ease .35s both}
+.journal-note em{font-style:italic;color:rgba(26,24,20,.65)}
+.dataline{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:rgba(26,24,20,.52);margin-top:20px;animation:fadeIn .7s ease .45s both}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(26,24,20,.5);display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--accent);opacity:1}
+
+.divider{height:1px;background:rgba(0,0,0,.10)}
+
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding:40px 0 8px}
+.fig{padding:18px 20px;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(26,24,20,.05)}
+.fig-num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent);line-height:1}
+.fig-label{font-size:13px;line-height:1.55;color:rgba(26,24,20,.62);margin-top:10px;font-weight:300}
+
+section{padding:40px 0 0}
+h2{font-family:var(--display);font-size:clamp(26px,5vw,34px);font-weight:600;letter-spacing:-.01em;margin:44px 0 16px;line-height:1.2}
+h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);display:block;letter-spacing:.14em;margin-bottom:8px}
+h3{font-family:var(--display);font-size:24px;font-weight:600;margin:40px 0 14px}
+p{font-size:16.5px;line-height:1.8;color:rgba(26,24,20,.82);font-weight:300;margin-bottom:18px}
+p em{font-style:italic;color:var(--text)}
+p strong{font-weight:600;color:var(--text)}
+blockquote{margin:26px 0;padding:18px 24px;border-left:2px solid var(--accent);background:rgba(138,109,31,.05);border-radius:0 10px 10px 0}
+blockquote p{margin:0;font-size:16px;font-style:italic;color:rgba(26,24,20,.72)}
+blockquote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11px;color:rgba(26,24,20,.65)}
+
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;font-style:italic;color:rgba(26,24,20,.56);margin-top:12px;line-height:1.6}
+
+.table-wrap{overflow-x:auto;margin:28px 0;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:12px 16px;text-align:left;font-size:13.5px;border-bottom:1px solid rgba(0,0,0,.10);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(0,0,0,.03)}
+td{color:rgba(26,24,20,.7);font-weight:300;line-height:1.6}
+td:first-child{font-family:var(--mono);font-size:12.5px;color:rgba(26,24,20,.85);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.highlight td{background:rgba(138,109,31,.06);color:var(--text)}
+
+.downloads{margin:16px 0 8px;display:flex;flex-wrap:wrap;gap:10px}
+.dl{padding:10px 18px;border-radius:10px;border:1px solid rgba(138,109,31,.3);background:rgba(138,109,31,.07);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent)}
+.dl:hover{background:rgba(138,109,31,.14);opacity:1}
+.note{font-size:13.5px;line-height:1.7;color:rgba(26,24,20,.56);font-weight:300;margin-top:14px}
+.callout{margin:24px 0;padding:18px 22px;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff}
+.callout p{margin:0;font-size:14.5px;color:rgba(26,24,20,.72)}
+.callout p + p{margin-top:10px}
+
+footer{padding:40px 0 56px}
+.footer-inner{padding-top:24px;border-top:1px solid rgba(0,0,0,.10)}
+.ref{font-size:13.5px;line-height:1.75;color:rgba(26,24,20,.72);font-weight:300}
+.footer-text{font-family:var(--mono);font-size:11px;color:rgba(26,24,20,.5);margin-top:18px;line-height:2}
+
+@media (max-width:600px){
+  .container{padding:0 20px}
+  header{padding:44px 0 32px}
+  p{font-size:16px}
+  th,td{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="accent-line"></div>
+
+<div class="container">
+<header>
+  <a class="back" href="../index.html">&larr; Blog</a>
+  <div class="overline">
+    <div class="overline-bar"></div>
+    <span class="overline-text">Artículo académico · Ecuador · Erosión democrática · Diciembre 2026</span>
+  </div>
+  <h1>La legislatura <span class="accent">delegativa</span></h1>
+  <p class="deck">Cómo una mayoría parlamentaria puede operar como extensión de la voluntad del Ejecutivo sin romper, formalmente, una sola regla</p>
+  <p class="journal-note">Versión en español, para el blog, del artículo <em>«Delegative legislature: a sequential model of parliamentary democratic erosion (Ecuador, 2025–26)»</em>, publicado en <em>Parliamentary Affairs</em> (Oxford University Press, en nombre de la Hansard Society), acceso anticipado del 15 de diciembre de 2026.</p>
+  <p class="dataline">Juan Pablo Jaramillo-Ramón · <a href="https://orcid.org/0000-0001-6161-4477" target="_blank" rel="noopener">ORCID 0000-0001-6161-4477</a> · Asamblea Nacional del Ecuador, V Periodo Legislativo · Ventana de observación: 14 de mayo de 2025 – 24 de abril de 2026 · Fuentes: sentencias de la Corte Constitucional, resoluciones del CAL, actas y votaciones del Pleno, Ley Orgánica de la Función Legislativa, informes de sociedad civil y una revisión sistemática de ~180 piezas de prensa.</p>
+</header>
+</div>
+
+<div class="container"><div class="divider"></div></div>
+
+<div class="container">
+<div class="figures">
+  <div class="fig"><div class="fig-num">7/7</div><div class="fig-label">asientos del Consejo de Administración Legislativa en manos de un solo bloque</div></div>
+  <div class="fig"><div class="fig-num">12/15</div><div class="fig-label">presidencias de comisiones permanentes bajo la bancada oficialista</div></div>
+  <div class="fig"><div class="fig-num">44 %</div><div class="fig-label">de las resoluciones aprobadas son respaldos políticos a decisiones del Ejecutivo</div></div>
+  <div class="fig"><div class="fig-num">2</div><div class="fig-label">leyes orgánicas anuladas por la Corte Constitucional por violar la deliberación democrática</div></div>
+</div>
+
+<section>
+  <h3>Descargar el artículo</h3>
+  <div class="downloads">
+    <a class="dl" href="https://doi.org/10.1093/pa/gsag056" target="_blank" rel="noopener">Ver en la revista (DOI)</a>
+    <a class="dl" href="https://drive.google.com/file/d/1TnOZJbhfaBYpmumbkzO8ZCyICNj9uYgp/view?usp=drivesdk" target="_blank" rel="noopener">Leer o descargar el manuscrito aceptado (PDF)</a>
+  </div>
+  <p class="note">El artículo se publicó bajo licencia exclusiva de Oxford University Press y no es de acceso abierto: el enlace al DOI lleva a la versión de registro en el sitio de la revista. El PDF disponible aquí es el <em>manuscrito aceptado</em> —la versión posterior a la revisión por pares, pero anterior a la corrección de estilo, la compaginación y la corrección de pruebas—, depositado conforme a la política de autoarchivo de Oxford University Press. No es la versión de registro, de modo que la paginación y algunas formulaciones difieren de la versión publicada. Para citar, use siempre la versión publicada: <em>This article has been accepted for publication in Parliamentary Affairs, published by Oxford University Press on behalf of the Hansard Society.</em></p>
+
+  <h2><span class="num">01</span>«La Asamblea dejará de ser freno y será motor»</h2>
+  <p>El 14 de mayo de 2025, al instalarse el V Periodo Legislativo, el presidente Daniel Noboa celebró públicamente la elección de Niels Olsen como presidente de la Asamblea Nacional con una frase que condensó el clima político del momento: la Asamblea dejaría de ser un freno para convertirse en un motor. La frase invierte la lógica elemental del constitucionalismo liberal —en la que el legislativo opera precisamente como freno del Ejecutivo— y anuncia, sin eufemismos, un programa de realineamiento parlamentario.</p>
+  <p>Diez meses después, el 26 de septiembre de 2025, la Corte Constitucional anuló en su integridad dos leyes orgánicas aprobadas por esa misma Asamblea, al constatar que el procedimiento seguido había vulnerado el principio de deliberación democrática. Entre ambos momentos se desplegó una secuencia sostenida de movimientos institucionales: composición de los órganos internos, reparto de comisiones, manejo del orden del día, uso del procedimiento de urgencia económica, tramitación de inmunidades, denuncias de ética.</p>
+  <p>La narrativa dominante sobre la erosión democrática tiene un protagonista evidente: el Ejecutivo que se engrandece y un legislativo que resiste hasta ser doblegado. Sin embargo, el caso ecuatoriano enfrenta un problema de encaje. Aquí nadie dobleg&oacute; a la Asamblea: la propia mayoría parlamentaria se convirtió, por decisión y por procedimiento, en el vehículo de la voluntad presidencial. De allí la pregunta que organiza el artículo: ¿cómo puede una mayoría parlamentaria, en un régimen nominalmente democrático, operar procedimentalmente como extensión de la voluntad del Ejecutivo mientras conserva intacta su legalidad constitucional formal?</p>
+
+  <h2><span class="num">02</span>Qué es una legislatura delegativa</h2>
+  <p>El artículo propone el concepto de <em>legislatura delegativa</em>: un parlamento que, conservando sus funciones constitucionales formales, opera de manera predominante como extensión de la voluntad del Ejecutivo —ratificando y agilizando sus prioridades— en lugar de deliberar sustantivamente, representar a las minorías o ejercer control horizontal.</p>
+  <p>La etiqueta se inspira en la <em>democracia delegativa</em> de Guillermo O'Donnell (1994), que describía a un Ejecutivo que se concibe como representante directo del pueblo y trata a las instituciones de rendición de cuentas horizontal como obstáculos antes que como contrapesos legítimos. Pero el concepto que aquí se desarrolla no se deriva de ese marco: se ancla en la lógica interna de las instituciones parlamentarias.</p>
+  <p>La contribución conceptual está en la distinción respecto de las categorías vecinas. La legislatura delegativa no es un parlamento de sello de goma bajo autoritarismo —esos carecen de legitimidad electoral y de oposición competitiva—; no es un parlamento capturado por el engrandecimiento ejecutivo —allí el legislativo resiste en lugar de habilitar—; y no es un parlamento mayoritario en dinámica ordinaria de gobierno y oposición, donde persisten las convenciones pluralistas sobre los órganos internos. Es, siguiendo la lógica de los subtipos de democracia de Collier y Levitsky (1997), un tipo parlamentario subóptimo. Y, sobre todo: <strong>no es una legislatura coaccionada, sino una legislatura diseñada procedimentalmente</strong>.</p>
+
+  <h2><span class="num">03</span>Un modelo secuencial: una condición habilitante, tres mecanismos</h2>
+  <p>La legislatura delegativa se produce mediante un modelo secuencial con una condición habilitante y tres mecanismos simultáneos. La condición habilitante es la <em>captura organizativa</em>: el control por un solo bloque de los órganos internos de gobierno de la cámara —el órgano de dirección, las comisiones permanentes y la infraestructura de ética— con exclusión de la principal fuerza opositora. Es lógicamente previa: constituye la infraestructura institucional sobre la que operan los demás mecanismos.</p>
+  <p>Una vez instalada la captura, tres mecanismos operan de forma concurrente y se refuerzan entre sí. La <em>compresión deliberativa</em> reduce el debate sustantivo mediante decisiones de procedimiento: tiempos de palabra, acceso al Pleno, control del orden del día y canalización de la legislación por vías expeditas. La <em>neutralización de la fiscalización</em> inhabilita la función de control político a través de filtros procedimentales que impiden que los juicios políticos y los pedidos de fiscalización lleguen a una votación sustantiva. Y la <em>aplicación selectiva de los regímenes disciplinarios y procedimentales</em> activa ética, inmunidad y sanciones administrativas de modo sistemáticamente asimétrico entre legisladores de oposición y oficialistas.</p>
+  <p>La secuencia es causal, no cronológica: la captura debe estar instalada para que los otros tres sean sostenibles, pero una vez instalada los tres pueden operar a la vez durante todo el periodo legislativo. El diagnóstico se sostiene en la <strong>convergencia</strong> de las cuatro condiciones, no en valores extremos de una sola.</p>
+
+  <figure>
+    <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama del modelo secuencial: la captura organizativa habilita tres mecanismos simultáneos que convergen en la legislatura delegativa">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a6d1f" opacity="0.75"/>
+        </marker>
+      </defs>
+      <rect x="20" y="16" width="200" height="86" rx="10" fill="rgba(138,109,31,0.09)" stroke="#8a6d1f" stroke-opacity="0.55"/>
+      <text x="120" y="44" text-anchor="middle" fill="#8a6d1f" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">CONDICIÓN HABILITANTE</text>
+      <text x="120" y="68" text-anchor="middle" fill="#1a1814" font-family="Cormorant Garamond, serif" font-size="20" font-weight="600">Captura</text>
+      <text x="120" y="89" text-anchor="middle" fill="#1a1814" font-family="Cormorant Garamond, serif" font-size="20" font-weight="600">organizativa</text>
+
+      <line x1="226" y1="59" x2="286" y2="59" stroke="#8a6d1f" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="256" y1="59" x2="256" y2="152" stroke="#8a6d1f" stroke-opacity="0.35" stroke-width="1.5"/>
+      <line x1="256" y1="152" x2="286" y2="152" stroke="#8a6d1f" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="256" y1="152" x2="256" y2="245" stroke="#8a6d1f" stroke-opacity="0.35" stroke-width="1.5"/>
+      <line x1="256" y1="245" x2="286" y2="245" stroke="#8a6d1f" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#ar)"/>
+
+      <rect x="292" y="26" width="238" height="66" rx="10" fill="#ffffff" stroke="rgba(0,0,0,0.18)"/>
+      <text x="411" y="52" text-anchor="middle" fill="#1a1814" font-family="Outfit, sans-serif" font-size="14" font-weight="500">Compresión deliberativa</text>
+      <text x="411" y="74" text-anchor="middle" fill="rgba(26,24,20,0.62)" font-family="Outfit, sans-serif" font-size="11.5">palabra · orden del día · urgencia</text>
+
+      <rect x="292" y="119" width="238" height="66" rx="10" fill="#ffffff" stroke="rgba(0,0,0,0.18)"/>
+      <text x="411" y="145" text-anchor="middle" fill="#1a1814" font-family="Outfit, sans-serif" font-size="14" font-weight="500">Neutralización de la fiscalización</text>
+      <text x="411" y="167" text-anchor="middle" fill="rgba(26,24,20,0.62)" font-family="Outfit, sans-serif" font-size="11.5">juicios políticos · comisión inactiva</text>
+
+      <rect x="292" y="212" width="238" height="66" rx="10" fill="#ffffff" stroke="rgba(0,0,0,0.18)"/>
+      <text x="411" y="238" text-anchor="middle" fill="#1a1814" font-family="Outfit, sans-serif" font-size="14" font-weight="500">Aplicación selectiva</text>
+      <text x="411" y="260" text-anchor="middle" fill="rgba(26,24,20,0.62)" font-family="Outfit, sans-serif" font-size="11.5">ética · inmunidad · sanciones</text>
+
+      <line x1="536" y1="59" x2="596" y2="140" stroke="#8a6d1f" stroke-opacity="0.45" stroke-width="1.5"/>
+      <line x1="536" y1="152" x2="596" y2="152" stroke="#8a6d1f" stroke-opacity="0.45" stroke-width="1.5"/>
+      <line x1="536" y1="245" x2="596" y2="164" stroke="#8a6d1f" stroke-opacity="0.45" stroke-width="1.5"/>
+
+      <rect x="600" y="108" width="84" height="88" rx="10" fill="rgba(138,109,31,0.09)" stroke="#8a6d1f" stroke-opacity="0.55"/>
+      <text x="642" y="140" text-anchor="middle" fill="#1a1814" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600">Legislatura</text>
+      <text x="642" y="160" text-anchor="middle" fill="#8a6d1f" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600">delegativa</text>
+      <text x="642" y="182" text-anchor="middle" fill="rgba(26,24,20,0.6)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">CONVERGENCIA</text>
+    </svg>
+    <figcaption>Figura 1. El modelo secuencial. La captura organizativa es lógicamente previa; los tres mecanismos operan de forma simultánea y se refuerzan entre sí. El diagnóstico exige convergencia, y se desconfirma cuando aparecen uno o dos rasgos aislados sin los demás.</figcaption>
+  </figure>
+
+  <h2><span class="num">04</span>Captura organizativa: el CAL, las comisiones y el Comité de Ética</h2>
+  <p>La elección del 14 de mayo de 2025 produjo una composición del Consejo de Administración Legislativa (CAL) sin precedentes bajo la Constitución de 2008: los siete miembros pertenecen a Acción Democrática Nacional (ADN) o a legisladores directamente alineados, de modo que la Revolución Ciudadana —segunda fuerza electoral, con 67 de 151 escaños— quedó sin representación alguna en el órgano de dirección de la cámara. El CAL no es un cuerpo decorativo: califica los proyectos antes de distribuirlos a comisiones, admite los pedidos de juicio político e impone sanciones administrativas a los legisladores. Combina, funcionalmente, el papel de una mesa de dirección con el de una sala de admisibilidad.</p>
+  <p>La captura de las comisiones siguió la misma lógica. El 16 de mayo de 2025 el Pleno aprobó las quince integraciones en una sola votación en bloque —y no comisión por comisión, lo que habría permitido negociaciones parciales— con 78 votos a favor, 65 en contra y cuatro abstenciones. Doce de las quince presidencias quedaron en ADN; las comisiones estratégicamente decisivas (Fiscalización y Control Político, Régimen Económico, Desarrollo Económico, Justicia, Soberanía e Integración, Relaciones Internacionales) quedaron bajo presidencia uniforme del oficialismo. El Comité de Ética, que conoce denuncias que pueden derivar en destitución y no actúa de oficio, se conformó el 19 de mayo con cuatro de sus cinco integrantes fuera de la principal bancada opositora.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Periodo</th><th>Presidencia</th><th>Patrón de composición del CAL</th></tr></thead>
+    <tbody>
+      <tr><td>2009–13</td><td>Cordero (PAIS)</td><td>Pluralista: vicepresidencias y vocalías repartidas entre PSP, MPD, PRIAN e independientes.</td></tr>
+      <tr><td>2013–17</td><td>Rivadeneira (PAIS)</td><td>Mixto: pese a una mayoría calificada de 100 de 137 escaños, PAIS no capturó el CAL completo; vocalías para PSC, AVANZA y Pachakutik.</td></tr>
+      <tr><td>2017–21</td><td>PAIS y sucesores</td><td>Pluralista: vocalías distribuidas entre CREO, PSC, Pachakutik y SUMA.</td></tr>
+      <tr><td>2021–23</td><td>Llori (PK) / Saquicela (ID)</td><td>Pluralista: vocalías entre UNES, PSC, ID y CREO.</td></tr>
+      <tr><td>2023–25</td><td>Kronfle (PSC) / Veloz (RC)</td><td>Asamblea de transición tras la muerte cruzada. Pluralista: vocalías entre RC, ID y otros.</td></tr>
+      <tr class="highlight"><td>2025–</td><td>Olsen (ADN)</td><td><strong>Control de bloque único:</strong> los siete asientos en ADN o alineados. La RC, con 67 de 151 escaños, sin representación.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Tabla 1. Composición del Consejo de Administración Legislativa, 2009–2026. Elaboración propia sobre registros parlamentarios y prensa especializada.</p>
+
+  <p>La comparación histórica plantea un acertijo interpretativo: ¿por qué Alianza PAIS, con el 73 % de los escaños, no capturó íntegramente el CAL, y ADN, con el 44 %, sí lo hizo? El artículo ofrece tres factores. Primero, PAIS operaba como partido orgánico con corrientes internas que exigían representación proporcional en la mesa directiva como condición de cohesión; ADN es un vehículo personalista construido alrededor del presidente, sin facciones internas que reclamen voz institucional. Segundo, el sistema de partidos surgido de la muerte cruzada de 2023 dejó a la oposición fragmentada en bloques menores, lo que abarató el costo político de concentrar los asientos. Tercero, la crisis de seguridad que dominó la campaña de 2025 legitimó una concentración procedimental que en 2013 habría sido políticamente costosa. La captura organizativa depende menos del tamaño numérico de la mayoría que de la interacción entre organización partidaria, fragmentación opositora y contexto político.</p>
+
+  <h2><span class="num">05</span>Compresión deliberativa: la palabra, el orden del día y la urgencia económica</h2>
+  <p>El primer mecanismo opera en tres sitios. El primero es el tiempo de palabra. El artículo 12.20 de la Ley Orgánica de la Función Legislativa obliga a la presidencia a alternar tesis y antítesis al conceder la palabra; la evidencia documenta su curtailment discrecional desde la sesión inaugural. En la sesión del 7 de junio de 2025 sobre la Ley Orgánica de Solidaridad Nacional, de 23 intervenciones previas a la votación solo tres correspondieron a la bancada opositora, que representaba el 36 % de la cámara. La legisladora Mónica Alemán reportó en su rendición de cuentas de 2025 que, de veintidós solicitudes de palabra entre mayo y diciembre, le fueron concedidas cinco: 22,7 %. Las cifras son consistentes entre sí y con la acción de protección presentada por Viviana Veloz, lo que sugiere un patrón sostenido antes que una fricción procedimental episódica.</p>
+  <p>El segundo sitio es el orden del día. El artículo 129 de la LOFL permite hasta tres cambios por sesión con mayoría absoluta de 77 votos. El Observatorio Legislativo de la Fundación Ciudadanía y Desarrollo documenta que ADN concentra cerca del 90 % de los cambios tramitados y aprobados, con 88 % de los originados en 2026. De las 56 resoluciones aprobadas entre mayo de 2025 y enero de 2026, veinticinco —el 44 %— son respaldos políticos a decisiones del Ejecutivo o condenas a actos calificados de desestabilizadores, con verbos recurrentes: respaldar, rechazar, reconocer, exhortar. <strong>La conversión de la cámara en caja de resonancia simbólica del Ejecutivo es la firma procedimental más visible de la legislatura delegativa: la deliberación sustantiva es desplazada por la ratificación.</strong></p>
+  <p>El tercer sitio es la urgencia económica. El plazo constitucional de treinta días comprime la deliberación más agresivamente que la legislación ordinaria y, bajo estado de excepción, permite remitir dos proyectos simultáneos. Entre mayo de 2025 y enero de 2026 el Ejecutivo envió nueve proyectos urgentes, todos derivados a la comisión presidida por el oficialismo. La Ley de Integridad Pública reformó más de veinte cuerpos normativos —el Código Penal, la Ley de Movilidad Humana, el Código de la Niñez y la propia LOFL—, varios introducidos a último momento en el segundo debate sin haber aparecido en el primero.</p>
+  <p>El 26 de septiembre de 2025, en las sentencias 51-25-IN/25 y 52-25-IN/25, la Corte Constitucional anuló ambas leyes orgánicas en su integridad por violación de los artículos 136 (unidad de materia) y 140 (urgencia restringida a materia económica), e identificó mezcla inadmisible de materias económicas, penales y de seguridad junto con vulneración de los principios de publicidad y deliberación democrática.</p>
+  <blockquote>
+    <p>El procedimiento urgente en materia económica entraña fuertes limitaciones temporales que reducen las posibilidades de discusión y participación tanto de los legisladores como de la ciudadanía.</p>
+    <cite>Corte Constitucional del Ecuador, sentencia 52-25-IN/25, p. 47</cite>
+  </blockquote>
+  <p>La sentencia aporta lo que ninguna fuente de prensa puede: confirmación jurisdiccional independiente de que, en las piezas legislativas más consecuentes del periodo, el procedimiento seguido por la mayoría vulneró el principio constitucional de deliberación democrática. Es la validación contramayoritaria más fuerte disponible para el diagnóstico.</p>
+
+  <h2><span class="num">06</span>Fiscalización neutralizada y disciplina selectiva</h2>
+  <p>El CAL es la primera barrera procedimental de los juicios políticos: califica los pedidos con cuatro de siete votos. Bajo control de bloque único, ese filtro se activa de manera asimétrica. El caso paradigmático es el archivo, el 6 de agosto de 2025, del juicio político a la ministra de Energía Inés Manzano, vinculado al contrato Progen, con indicios de responsabilidad penal establecidos por la Contraloría y una pérdida estimada en 150 millones de dólares. Un segundo patrón es el blindaje de la autoridad electoral: los juicios pendientes contra integrantes del CNE y del TCE fueron suspendidos invocando el periodo electoral activo, lo que —dado el calendario continuo de 2025 y 2026— funciona como veto de facto al control político.</p>
+  <p>Las excepciones confirman la regla, porque fueron impulsadas por la propia mayoría: el juicio al presidente del Consejo de la Judicatura, Mario Godoy, censurado y destituido el 3 de marzo de 2026 con 148 votos, llegó cuando el magistrado se había vuelto incómodo para el gobierno y solo después de asegurada la designación de un funcionario gubernamental como nuevo presidente del Consejo. La Comisión de Fiscalización y Control Político, por su parte, no registró sesiones públicas entre el 12 de septiembre de 2025 y los primeros días de marzo de 2026: seis meses sin calificar pedidos de juicio político, sin resolver sustantivamente indagaciones y sin producto público alguno. Y cuando seis legisladores opositores visitaron el Hospital Baca Ortiz el 22 de octubre de 2025 para constatar la crisis hospitalaria, el CAL abrió un procedimiento en su contra el 2 de diciembre. La neutralización de la fiscalización no es la ausencia de fiscalización, sino su dirección asimétrica: los legisladores no eligen entre fiscalizar o no, sino entre fiscalizar o no bajo amenaza de costo disciplinario.</p>
+  <p>El tercer mecanismo se observa con más nitidez en el tratamiento de las inmunidades, donde el contraste es casi experimental.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Legislador</th><th>Tratamiento</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>D. Jácome (ADN)</td><td>Pleno convocado el 24 de abril de 2026 (sesión 088); la moción se debate y se vota</td><td>55-87-2: no alcanza los 101 votos; conserva la inmunidad</td></tr>
+      <tr><td>J. A. González (RC)</td><td>El Pleno no se convoca antes del vencimiento del plazo constitucional</td><td>El proceso penal se abre automáticamente, sin deliberación</td></tr>
+      <tr><td>M. Palacios (RC)</td><td>ADN agota los tres cambios del orden del día del art. 129 para bloquear su inclusión</td><td>El plazo vence el 24 de abril de 2026; el proceso penal se abre automáticamente</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Tabla 2. Tratamiento comparado de los pedidos de levantamiento de inmunidad en el V Periodo Legislativo.</p>
+
+  <p>El caso Jácome se examina primero precisamente porque es el contraejemplo más fuerte disponible: muestra que el procedimiento ordinario estaba a disposición de la mayoría cuando esta decidía usarlo. Eso hace a los dos casos opositores <em>más</em> diagnósticos, no menos. La arquitectura importa: la inacción del CAL durante la ventana de treinta días produce un efecto legal equivalente al levantamiento expreso del fuero, pero sin votación nominal registrada —desplazando el costo político del enjuiciamiento de la oposición desde la mayoría hacia el mecanismo procedimental mismo. El diagnóstico no sostiene que la mayoría sea incapaz de procedimiento ordinario, sino que lo usa selectivamente según la afiliación política del afectado.</p>
+  <p>Lo mismo ocurre con la vía ética (dos denuncias por presunto cobro de diezmos, ambas contra legisladores opositores, con informes del Comité que llegaron al Pleno y se quedaron sin votos) y con el régimen de sanciones administrativas (suspensiones que, del lado opositor, se concentran en actos de fiscalización pública antes que en agresiones interpersonales, además de una queja de la propia presidencia contra 45 legisladores por abandonar una sesión, una forma clásica de protesta minoritaria en el derecho parlamentario comparado). El archivo simultáneo de tres denuncias el 22 de abril de 2026 —dos contra oficialistas y una contra un opositor— matiza el diagnóstico sin invalidarlo: la simetría procedimental es posible y se observó una vez, pero el registro agregado del periodo muestra asimetría sistemática.</p>
+
+  <h2><span class="num">07</span>Contraargumentos, alcance y límites</h2>
+  <p>El contraargumento más sólido es el de la propia mayoría: sus prácticas operan dentro de la legalidad formal de la LOFL y reflejan el derecho ordinario de una mayoría democrática a organizar el trabajo de la cámara. Es parcialmente correcto —ninguno de los cuatro mecanismos implica violación abierta de las reglas, y el mandato electoral es fuente legítima de autoridad—, pero subestima la distinción entre legalidad procedimental y legitimidad sustantiva; las sentencias 51-25-IN/25 y 52-25-IN/25 muestran que incluso un tribunal constitucional reconoce esa distinción como operativa. Y el argumento del mandato se debilita con la experiencia de 2013–17: un mandato electoral sustancialmente mayor no se tradujo en control de bloque único del CAL.</p>
+  <p>Un segundo contraargumento sostiene que el periodo de Correa exhibió prácticas equivalentes o más intensas, de modo que el diagnóstico aplicaría un estándar asimétrico. La objeción tiene base empírica, pero la recurrencia entre periodos no debilita el diagnóstico: apunta, más bien, a un rasgo estructural del régimen político ecuatoriano que el concepto ayuda a nombrar. Un tercero invoca la derrota del oficialismo en la consulta popular del 16 de noviembre de 2025, donde el No se impuso en las cuatro preguntas; pero el marco desarrollado es parlamentario y no de régimen: que la oposición pueda ganar consultas no implica que pueda ejercer funciones legislativas o de fiscalización en condiciones equivalentes.</p>
+  <p>El caso comparado más cercano es El Salvador bajo Nuevas Ideas, que comparte tres de los cuatro mecanismos en forma intensificada. La divergencia decisiva está en otro lado: en Ecuador la Corte Constitucional conservó independencia suficiente para anular dos leyes orgánicas; en El Salvador el adjudicador equivalente fue capturado el primer día. La configuración puede surgir con o sin captura judicial, pero su trayectoria difiere radicalmente según si la arquitectura de control constitucional resiste.</p>
+  <p>Los límites son explícitos. Primero, la dependencia de fuentes de prensa para algunos datos cuantitativos —porcentajes de cambios al orden del día y de resoluciones de respaldo— cuya verificación independiente exigiría acceso a registros digitales parcialmente restringidos de la Asamblea; por eso las conclusiones descansan principalmente en la convergencia de evidencia procedimental primaria. Segundo, la asimetría temporal: los procesos analizados seguían abiertos al momento de escribir. Tercero, la dimensión interpretativa del concepto central, que adopta el criterio sustantivo de la teoría deliberativa antes que el criterio formal de la legalidad parlamentaria: una posición justificada, pero discutible. El diagnóstico, además, es falsable, y se desconfirma ante composición pluralista persistente de los órganos internos, trato procedimental simétrico, fiscalización sustantiva con independencia del alineamiento político, o ausencia de convergencia entre los cuatro mecanismos.</p>
+
+  <h2><span class="num">08</span>Conclusión</h2>
+  <p>La contribución es doble. Empíricamente, el artículo documenta el primer caso bajo la Constitución de 2008 en que un solo bloque controla los siete asientos del CAL, doce de quince comisiones permanentes y cuatro de cinco asientos del Comité de Ética, mientras canaliza cerca de nueve de cada diez cambios al orden del día y convierte el 44 % de sus resoluciones en respaldos al Ejecutivo. Teóricamente, propone la legislatura delegativa como subtipo distinto, operacionalizado en un modelo secuencial de cuatro condiciones diseñado para la prueba comparada: cualquier parlamento que cumpla las condiciones de alcance puede evaluarse con los mismos indicadores.</p>
+  <p>Quedan abiertas cuatro líneas: la comparación sistemática con el periodo 2009–2017; un análisis cuantitativo de la producción legislativa que mida la razón entre iniciativa ejecutiva y parlamentaria y el destino procedimental de las propuestas opositoras; un estudio longitudinal de las trayectorias políticas de los legisladores afectados por la aplicación selectiva; y la aplicación transnacional del modelo a otras legislaturas latinoamericanas. También la pregunta empírica que el caso deja pendiente: si la derrota en la consulta de noviembre de 2025 operará como freno societal, o como un episodio que el Ejecutivo y su mayoría legislativa neutralizarán con movimientos institucionales adicionales.</p>
+  <p>El punto conceptual, sin embargo, resiste a la trayectoria del caso. La literatura comparada ha mirado al parlamento como víctima del engrandecimiento ejecutivo o como terreno de disputa entre mayorías rivales. Hay una tercera posibilidad, menos visible porque no deja huellas de ruptura: <strong>la mayoría no desmantela el parlamento, lo administra</strong>. Así, la erosión democrática parlamentaria no siempre se impone contra la cámara: a veces se tramita desde adentro, con quórum, con actas y con reglamento.</p>
+
+  <h3>Nota metodológica y acceso</h3>
+  <div class="callout">
+    <p>El diseño es un estudio de caso único de orientación teórica (<em>theory-building</em>), con jerarquía explícita de fuentes: sentencias de la Corte Constitucional, resoluciones del CAL, votaciones del Pleno y el texto de la LOFL como evidencia primaria; informes de sociedad civil y análisis académicos como triangulación interpretativa; y prensa como evidencia secundaria, usada para identificar casos y situarlos en el tiempo, nunca como sustento diagnóstico cuando falta evidencia primaria. Se revisaron cerca de 180 piezas de prensa bajo cuatro criterios de inclusión, con codificación temática y descarte de los casos limítrofes sin segunda fuente corroborante.</p>
+    <p>El artículo no recibió financiamiento específico de agencias públicas, comerciales ni sin fines de lucro. La validez externa del modelo se presenta como hipótesis, no como demostración: el caso permite conceptualizar y rastrear una configuración cuya prevalencia solo puede establecerse mediante trabajo comparado posterior.</p>
+  </div>
+</section>
+</div>
+
+<div class="container">
+<footer>
+  <div class="footer-inner">
+    <p class="ref">Jaramillo-Ramón, J. P. (2026). «Delegative legislature: a sequential model of parliamentary democratic erosion (Ecuador, 2025–26)». <em>Parliamentary Affairs</em>, acceso anticipado. <a href="https://doi.org/10.1093/pa/gsag056" target="_blank" rel="noopener">https://doi.org/10.1093/pa/gsag056</a></p>
+    <p class="footer-text">Autor: Juan Pablo Jaramillo-Ramón · ORCID: <a href="https://orcid.org/0000-0001-6161-4477" target="_blank" rel="noopener">0000-0001-6161-4477</a> · <a href="https://jpjaramillo25.github.io/blog/">jpjaramillo25.github.io/blog/</a></p>
+  </div>
+</footer>
+</div>
+</body>
+</html>
