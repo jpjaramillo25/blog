@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correísmo vs. anticorreísmo: ¿quién gobernó mejor? — Juan Pablo Jaramillo-Ramón</title>
+<meta name="author" content="Juan Pablo Jaramillo-Ramón">
+<meta name="description" content="Correísmo y anticorreísmo frente a sus resultados: pobreza, desigualdad, homicidios y Estado en Ecuador entre 2007 y 2025, comparados con lo que cabía esperar.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --display:'Cormorant Garamond',serif;
+  --body:'Outfit',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --accent:#8a6d1f;
+  --bg:#faf8f4;
+  --text:#1a1814;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;transition:opacity .2s}
+a:hover{opacity:.8}
+::selection{background:rgba(138,109,31,.3)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:rgba(138,109,31,.3);border-radius:3px}
+
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0)}10%{transform:translate(-5%,-10%)}30%{transform:translate(3%,5%)}50%{transform:translate(-8%,2%)}70%{transform:translate(5%,-5%)}90%{transform:translate(-3%,8%)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrow{from{width:0}to{width:64px}}
+
+.accent-line{height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5}
+.container{max-width:800px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+
+header{padding:72px 0 44px}
+.overline{display:flex;align-items:center;gap:12px;margin-bottom:24px;animation:fadeIn .6s ease .1s both}
+.overline-bar{width:64px;height:1.5px;background:var(--accent);animation:lineGrow .8s ease .3s both}
+.overline-text{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,7.5vw,54px);line-height:1.06;letter-spacing:-.02em;animation:fadeIn .7s ease .15s both}
+h1 .accent{color:var(--accent)}
+.deck{font-family:var(--display);font-style:italic;font-size:clamp(19px,3.4vw,24px);line-height:1.4;color:rgba(26,24,20,.72);margin-top:16px;max-width:640px;animation:fadeIn .7s ease .25s both}
+.journal-note{font-size:14.5px;line-height:1.7;color:rgba(26,24,20,.62);font-weight:300;margin-top:24px;max-width:620px;animation:fadeIn .7s ease .35s both}
+.journal-note em{font-style:italic;color:rgba(26,24,20,.65)}
+.dataline{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:rgba(26,24,20,.52);margin-top:20px;animation:fadeIn .7s ease .45s both}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(26,24,20,.5);display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--accent);opacity:1}
+
+.divider{height:1px;background:rgba(0,0,0,.10)}
+
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding:40px 0 8px}
+.fig{padding:18px 20px;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(26,24,20,.05)}
+.fig-num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent);line-height:1}
+.fig-label{font-size:13px;line-height:1.55;color:rgba(26,24,20,.62);margin-top:10px;font-weight:300}
+
+section{padding:40px 0 0}
+h2{font-family:var(--display);font-size:clamp(26px,5vw,34px);font-weight:600;letter-spacing:-.01em;margin:44px 0 16px;line-height:1.2}
+h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);display:block;letter-spacing:.14em;margin-bottom:8px}
+h3{font-family:var(--display);font-size:24px;font-weight:600;margin:40px 0 14px}
+p{font-size:16.5px;line-height:1.8;color:rgba(26,24,20,.82);font-weight:300;margin-bottom:18px}
+p em{font-style:italic;color:var(--text)}
+p strong{font-weight:600;color:var(--text)}
+blockquote{margin:26px 0;padding:18px 24px;border-left:2px solid var(--accent);background:rgba(138,109,31,.05);border-radius:0 10px 10px 0}
+blockquote p{margin:0;font-size:16px;font-style:italic;color:rgba(26,24,20,.72)}
+blockquote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11px;color:rgba(26,24,20,.65)}
+
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;font-style:italic;color:rgba(26,24,20,.56);margin-top:12px;line-height:1.6}
+
+.table-wrap{overflow-x:auto;margin:28px 0;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:12px 16px;text-align:left;font-size:13.5px;border-bottom:1px solid rgba(0,0,0,.10);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(0,0,0,.03)}
+td{color:rgba(26,24,20,.7);font-weight:300;line-height:1.6}
+td:first-child{font-family:var(--mono);font-size:12.5px;color:rgba(26,24,20,.85);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.highlight td{background:rgba(138,109,31,.06);color:var(--text)}
+
+.downloads{margin:16px 0 8px;display:flex;flex-wrap:wrap;gap:10px}
+.dl{padding:10px 18px;border-radius:10px;border:1px solid rgba(138,109,31,.3);background:rgba(138,109,31,.07);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent)}
+.dl:hover{background:rgba(138,109,31,.14);opacity:1}
+.note{font-size:13.5px;line-height:1.7;color:rgba(26,24,20,.56);font-weight:300;margin-top:14px}
+.callout{margin:24px 0;padding:18px 22px;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff}
+.callout p{margin:0;font-size:14.5px;color:rgba(26,24,20,.72)}
+.callout p + p{margin-top:10px}
+
+footer{padding:40px 0 56px}
+.footer-inner{padding-top:24px;border-top:1px solid rgba(0,0,0,.10)}
+.ref{font-size:13.5px;line-height:1.75;color:rgba(26,24,20,.72);font-weight:300}
+.footer-text{font-family:var(--mono);font-size:11px;color:rgba(26,24,20,.5);margin-top:18px;line-height:2}
+
+@media (max-width:600px){
+  .container{padding:0 20px}
+  header{padding:44px 0 32px}
+  p{font-size:16px}
+  th,td{padding:10px 12px}
+}
+
+/* propio de esta entrada */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:40px 0 8px}
+.card{padding:18px 20px;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(26,24,20,.05)}
+.card h4,.panel h4{font-family:var(--body);font-size:15px;font-weight:600;color:var(--text);line-height:1.3}
+.card .u,.panel .sub{font-size:12.5px;line-height:1.5;color:rgba(26,24,20,.62);font-weight:300;margin:2px 0 0}
+.row{display:grid;grid-template-columns:118px 1fr;align-items:baseline;gap:10px;margin-top:12px}
+.row .who{font-size:12.5px;color:rgba(26,24,20,.72);display:flex;align-items:center;gap:7px}
+.row .who i{width:9px;height:9px;border-radius:50%;flex:none}
+.row .val{font-family:var(--body);font-size:22px;font-weight:600;color:var(--text);line-height:1.15;white-space:nowrap}
+.row .val span{color:rgba(26,24,20,.42);font-weight:400;padding:0 5px}
+.c1{background:#1f6fb0}.c2{background:#bf5622}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.panel{position:relative;padding:16px 14px 8px;border:1px solid rgba(0,0,0,.10);border-radius:12px;background:#fff;min-width:0}
+.panel svg{margin-top:8px;overflow:visible}
+svg .ax{font:400 11px 'Outfit',sans-serif;fill:rgba(26,24,20,.6)}
+svg .vl{font:600 13px 'Outfit',sans-serif;fill:#1a1814;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+svg .lb{font:400 13px 'Outfit',sans-serif;fill:#1a1814}
+svg .hit{outline:none;cursor:crosshair}
+svg .hit:focus-visible{stroke:var(--accent);stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:14px;font-size:13px;color:rgba(26,24,20,.75)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{width:26px;height:12px;flex:none}
+.tip{position:absolute;pointer-events:none;z-index:3;background:#fff;border:1px solid rgba(0,0,0,.18);border-radius:8px;box-shadow:0 4px 14px rgba(26,24,20,.12);padding:8px 11px;font-size:12.5px;line-height:1.55;color:var(--text);white-space:nowrap}
+.tip b{display:block;font-weight:600}
+.two td:first-child{white-space:normal;min-width:130px}
+@media (max-width:600px){.duo,.grid2{grid-template-columns:1fr}.row .val{font-size:20px}}
+@media print{.grain{display:none}}
+
+/* teléfonos, en vertical y en horizontal */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.back{display:inline-block;padding:14px 16px 14px 0;margin:-14px 0 -14px}
+svg .hit{touch-action:pan-y}
+.table-wrap.mini table{min-width:0}
+.table-wrap.mini td:first-child{min-width:0;white-space:nowrap}
+@media (min-width:640px) and (max-width:900px){
+  .duo,.grid2{grid-template-columns:1fr 1fr}
+  svg .ax{font-size:13.5px}svg .vl{font-size:15px}svg .lb{font-size:14px}
+}
+@media (max-width:500px){
+  svg .ax{font-size:14px}svg .vl{font-size:16px}svg .lb{font-size:14.5px}
+}
+@media (max-width:639px) and (orientation:landscape){
+  .duo{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:96px 1fr;gap:4px}.row .val{font-size:18px}
+  .panel svg{width:min(100%,calc((100vh - 90px)*1.43));margin-left:auto;margin-right:auto}
+}
+@media (max-width:600px){
+  .table-wrap.mini th,.table-wrap.mini td{padding-left:8px;padding-right:6px}
+  .table-wrap.mini th{letter-spacing:0;font-size:10px}
+  .balance table,.balance tbody,.balance tr,.balance td{display:block;min-width:0}
+  .balance thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .balance tr{padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.10)}
+  .balance tr:last-child{border-bottom:none}
+  .balance tr.highlight{background:rgba(138,109,31,.06)}
+  .balance tr.highlight td{background:none}
+  .balance td{border:none;padding:0;font-size:14.5px}
+  .balance td:first-child{font-family:var(--body);font-size:15.5px;font-weight:600;color:var(--text)}
+  .balance td+td{margin-top:8px;padding-left:12px;border-left:3px solid #1f6fb0}
+  .balance td+td+td{border-left-color:#bf5622}
+  .balance td+td::before{display:block;font-size:12px;font-weight:600;color:rgba(26,24,20,.72);content:"Correísmo, 2007-2017"}
+  .balance td+td+td::before{content:"Anticorreísmo, 2017-2025"}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="accent-line"></div>
+
+<div class="container">
+<header>
+  <a class="back" href="../index.html">&larr; Blog</a>
+  <div class="overline">
+    <div class="overline-bar"></div>
+    <span class="overline-text">Análisis de datos · Ecuador · Economía política · Enero 2027</span>
+  </div>
+  <h1>Correísmo vs. anticorreísmo: <span class="accent">¿quién gobernó mejor?</span></h1>
+  <p class="deck">Pobreza, desigualdad, homicidios y Estado en Ecuador, 2007-2025: los resultados de cada proyecto frente a lo que cabía esperar</p>
+  <p class="journal-note">Versión para el blog de una investigación en curso. Sus resultados todavía no han pasado por revisión por pares.</p>
+  <p class="dataline">Juan Pablo Jaramillo-Ramón · <a href="https://orcid.org/0000-0001-6161-4477" target="_blank" rel="noopener">ORCID 0000-0001-6161-4477</a> · Método: control sintético y control sintético aumentado · Fuentes: Banco Mundial, InSight Crime, Ministerio de Finanzas y Asamblea Nacional del Ecuador.</p>
+</header>
+</div>
+
+<div class="container"><div class="divider"></div></div>
+
+<div class="container">
+<div class="duo">
+  <div class="card"><h4>Homicidios</h4><p class="u">por cada 100 000 habitantes</p>
+    <div class="row"><div class="who"><i class="c1"></i>2007 a 2017</div><div class="val">15,9<span>&rarr;</span>5,8</div></div>
+    <div class="row"><div class="who"><i class="c2"></i>2017 a 2025</div><div class="val">5,8<span>&rarr;</span>50,9</div></div></div>
+  <div class="card"><h4>Pobreza</h4><p class="u">% con menos de 4,20 dólares al día</p>
+    <div class="row"><div class="who"><i class="c1"></i>2007 a 2017</div><div class="val">18,7<span>&rarr;</span>8,4</div></div>
+    <div class="row"><div class="who"><i class="c2"></i>2017 a 2024</div><div class="val">8,4<span>&rarr;</span>12,1</div></div></div>
+  <div class="card"><h4>Desigualdad</h4><p class="u">índice de Gini, de 0 a 100</p>
+    <div class="row"><div class="who"><i class="c1"></i>2007 a 2017</div><div class="val">53,4<span>&rarr;</span>44,7</div></div>
+    <div class="row"><div class="who"><i class="c2"></i>2017 a 2025</div><div class="val">44,7<span>&rarr;</span>45,9</div></div></div>
+  <div class="card"><h4>Consumo del gobierno</h4><p class="u">% del PIB</p>
+    <div class="row"><div class="who"><i class="c1"></i>2006 a 2017</div><div class="val">10,9<span>&rarr;</span>15,3</div></div>
+    <div class="row"><div class="who"><i class="c2"></i>2017 a 2025</div><div class="val">15,3<span>&rarr;</span>12,8</div></div></div>
+</div>
+<p class="note"><i class="c1" style="display:inline-block;width:9px;height:9px;border-radius:50%"></i> Correísmo &nbsp;&nbsp; <i class="c2" style="display:inline-block;width:9px;height:9px;border-radius:50%"></i> Anticorreísmo: Lenín Moreno, Guillermo Lasso y Daniel Noboa</p>
+
+<section>
+  <h2><span class="num">01</span>Dos proyectos, dos balances</h2>
+  <p>En 2017, el año en que Rafael Correa dejó la presidencia, Ecuador registró 5,8 homicidios por cada 100 000 habitantes. Ocho años y tres presidentes después, la tasa llegó a 50,9. Pocas cifras resumen mejor lo que separa a los dos proyectos que han gobernado el país desde 2007.</p>
+  <p>El debate público suele resolver esa diferencia con adjetivos. Para unos, la crisis empezó cuando se desmontó el Estado de la Revolución Ciudadana; para otros, es la herencia de un régimen que concentró el poder. Los dos relatos comparten un problema: comparan a Ecuador consigo mismo, antes y después, y le cargan la diferencia al adversario. Pero entre 2007 y 2025 también cambiaron el precio del petróleo, el mercado de la cocaína y la economía mundial, y hubo una pandemia.</p>
+  <p>La pregunta útil es otra: <strong>¿cómo le fue a Ecuador en cada etapa frente a lo que cabía esperar de un país parecido?</strong> Para responderla hay que estimar algo que nunca ocurrió: cómo le habría ido al país si no hubiera cambiado de proyecto político. Nadie puede observar ese Ecuador, pero sí se puede aproximar.</p>
+
+  <h2><span class="num">02</span>Cómo se mide lo que no ocurrió</h2>
+  <p>La herramienta se llama <em>control sintético</em>, y se entiende mejor con una panadería. Imagine que la panadería Pepe Pancho cambia de panadero al terminar el segundo año. Vendía 110 panes al día; un año después vende 120. ¿Acertó? Parece que sí. Pero falta un dato: cuántos panes habría vendido con el panadero de siempre.</p>
+  <p>Para averiguarlo se miran otras dos panaderías del barrio que no cambiaron nada. Ninguna es igual a Pepe Pancho: la Norte vende menos y la Sur vende más. Sin embargo, si se promedian las dos, la mezcla vendía <strong>exactamente lo mismo que Pepe Pancho</strong> antes del cambio. Esa mezcla es la «Pepe Pancho sintética»: muestra lo que probablemente habría pasado sin el panadero nuevo.</p>
+
+  <div class="table-wrap two mini">
+  <table>
+    <thead><tr><th>Panes al día</th><th>Norte</th><th>Sur</th><th>Pepe Pancho sintética</th><th>Pepe Pancho real</th></tr></thead>
+    <tbody>
+      <tr><td>Año 1</td><td>80</td><td>120</td><td>100</td><td>100</td></tr>
+      <tr><td>Año 2</td><td>90</td><td>130</td><td>110</td><td>110</td></tr>
+      <tr class="highlight"><td>Año 3</td><td>110</td><td>150</td><td><strong>130</strong></td><td><strong>120</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Tabla 1. Ejemplo inventado para explicar el método. El panadero nuevo llega en el año 3. Pepe Pancho sintética es el promedio de las panaderías Norte y Sur.</p>
+
+  <p>El tercer año la mezcla vendió 130 panes y Pepe Pancho, 120. La panadería creció, pero <strong>10 panes menos de lo esperable</strong>: todo el barrio estaba vendiendo más. Quien mirara solo el antes y el después habría felicitado al panadero; la comparación correcta dice lo contrario.</p>
+  <p>Con los países se hace lo mismo. En lugar de panaderías hay hasta catorce países latinoamericanos, según los datos disponibles, y un programa busca la receta que mejor imita a Ecuador antes del cambio político. En homicidios, por ejemplo, la mezcla que más se parece al Ecuador de 2007-2017 es 55% República Dominicana y 45% Chile. A partir de 2017 se compara lo que le pasó a esa mezcla con lo que le pasó a Ecuador. La distancia entre ambos es la <em>brecha</em>, y es lo que muestran los gráficos de esta entrada.</p>
+
+  <h3>Para qué se ha usado</h3>
+  <p>El método nació para estudiar el costo del terrorismo en el <strong>País Vasco</strong>: Abadie y Gardeazabal lo compararon con una mezcla de otras regiones españolas y <a href="https://www.nber.org/papers/w8478" target="_blank" rel="noopener">encontraron</a> que su PIB por habitante quedó unos 10 puntos por debajo. Después sirvió para evaluar la ley antitabaco de <strong>California</strong>: hacia el año 2000 se vendían al año unas <a href="https://www.nber.org/papers/w12831" target="_blank" rel="noopener">26 cajetillas menos por persona</a> que en la California sintética.</p>
+  <p>También se ha aplicado al <strong>populismo</strong>. Funke, Schularick y Trebesch estudiaron a 51 presidentes y primeros ministros populistas entre 1900 y 2020, y <a href="https://doi.org/10.1257/aer.20202045" target="_blank" rel="noopener">concluyen</a> que, quince años después de su llegada, el PIB por habitante es en promedio 10% menor de lo que habría sido. ¿Y Ecuador? Otro trabajo, el de <a href="https://doi.org/10.1016/j.jebo.2020.07.001" target="_blank" rel="noopener">Absher, Grier y Grier</a>, analizó por separado cuatro gobiernos de la izquierda populista latinoamericana. En Venezuela, Nicaragua y Bolivia el costo fue claro. <strong>Ecuador, con Correa, es la excepción</strong>: el único cuyo PIB siguió el ritmo de su versión sintética.</p>
+
+  <h2><span class="num">03</span>El contraste, indicador por indicador</h2>
+  <figure>
+    <div class="legend">
+      <span><svg viewBox="0 0 26 12"><path d="M1 6H25" stroke="#1f6fb0" stroke-width="2.4" stroke-linecap="round"/></svg>Ecuador, correísmo</span>
+      <span><svg viewBox="0 0 26 12"><path d="M1 6H25" stroke="#bf5622" stroke-width="2.4" stroke-linecap="round"/></svg>Ecuador, anticorreísmo</span>
+      <span><svg viewBox="0 0 26 12"><path d="M13 0V12" stroke="#7a756b" stroke-width="7" opacity=".55"/></svg>Lo esperable en 2017 sin el correísmo</span>
+      <span><svg viewBox="0 0 26 12"><path d="M1 6H25" stroke="#7a756b" stroke-width="2" stroke-dasharray="5 4"/></svg>Lo esperable después de 2017</span>
+    </div>
+    <div class="grid2">
+<div class="panel"><h4>Homicidios</h4><p class="sub">por cada 100 000 habitantes</p><svg viewBox="0 0 360 252" role="img" aria-label="Homicidios. De 15,9 en 2007 a 5,8 en 2017 y 50,9 en 2025" data-chart="hom"><rect x="210.0" y="16" width="136.0" height="202" fill="#bf5622" opacity=".05"/><line x1="40" x2="346" y1="218.0" y2="218.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="222.0" text-anchor="end" class="ax">0</text><line x1="40" x2="346" y1="150.7" y2="150.7" stroke="rgba(0,0,0,.08)"/><text x="33" y="154.7" text-anchor="end" class="ax">20</text><line x1="40" x2="346" y1="83.3" y2="83.3" stroke="rgba(0,0,0,.08)"/><text x="33" y="87.3" text-anchor="end" class="ax">40</text><line x1="40" x2="346" y1="16.0" y2="16.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="20.0" text-anchor="end" class="ax">60</text><text x="40.0" y="240" text-anchor="middle" class="ax">2007</text><text x="125.0" y="240" text-anchor="middle" class="ax">2012</text><text x="210.0" y="240" text-anchor="middle" class="ax">2017</text><text x="278.0" y="240" text-anchor="middle" class="ax">2021</text><text x="346.0" y="240" text-anchor="middle" class="ax">2025</text><path d="M210.0 190.7 L227.0 193.1 L244.0 193.4 L261.0 193.1 L278.0 191.4 L295.0 185.0 L312.0 188.4 L329.0 191.1 L346.0 193.8" fill="none" stroke="#7a756b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="210.0" x2="210.0" y1="150.0" y2="167.5" stroke="#7a756b" stroke-width="7" stroke-linecap="butt" opacity=".55"/><path d="M40.0 164.5 L57.0 157.7 L74.0 158.4 L91.0 159.4 L108.0 166.5 L125.0 176.6 L142.0 181.3 L159.0 190.4 L176.0 196.1 L193.0 198.5 L210.0 198.5" fill="none" stroke="#1f6fb0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M210.0 198.5 L227.0 198.5 L244.0 195.1 L261.0 191.7 L278.0 170.5 L295.0 125.8 L312.0 64.1 L329.0 87.4 L346.0 46.6" fill="none" stroke="#bf5622" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40.0" cy="164.5" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="38.0" y="155.5" text-anchor="start" class="vl">15,9</text><circle cx="210.0" cy="198.5" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="204.0" y="215.5" text-anchor="end" class="vl">5,8</text><circle cx="346.0" cy="46.6" r="4.2" fill="#bf5622" stroke="#fff" stroke-width="2"/><text x="348.0" y="37.6" text-anchor="end" class="vl">50,9</text><line class="xh" y1="16" y2="218" stroke="rgba(0,0,0,.35)" visibility="hidden"/><rect class="hit" x="40" y="16" width="306" height="202" fill="transparent" tabindex="0"/></svg></div>
+<div class="panel"><h4>Pobreza</h4><p class="sub">% que vive con menos de 4,20 dólares al día</p><svg viewBox="0 0 360 252" role="img" aria-label="Pobreza. De 18,7 en 2007 a 8,4 en 2017, 12,1 en 2024 y 8,4 en 2025" data-chart="pob"><rect x="210.0" y="16" width="136.0" height="202" fill="#bf5622" opacity=".05"/><line x1="40" x2="346" y1="218.0" y2="218.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="222.0" text-anchor="end" class="ax">0</text><line x1="40" x2="346" y1="167.5" y2="167.5" stroke="rgba(0,0,0,.08)"/><text x="33" y="171.5" text-anchor="end" class="ax">5</text><line x1="40" x2="346" y1="117.0" y2="117.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="121.0" text-anchor="end" class="ax">10</text><line x1="40" x2="346" y1="66.5" y2="66.5" stroke="rgba(0,0,0,.08)"/><text x="33" y="70.5" text-anchor="end" class="ax">15</text><line x1="40" x2="346" y1="16.0" y2="16.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="20.0" text-anchor="end" class="ax">20</text><text x="40.0" y="240" text-anchor="middle" class="ax">2007</text><text x="125.0" y="240" text-anchor="middle" class="ax">2012</text><text x="210.0" y="240" text-anchor="middle" class="ax">2017</text><text x="278.0" y="240" text-anchor="middle" class="ax">2021</text><text x="346.0" y="240" text-anchor="middle" class="ax">2025</text><path d="M210.0 133.2 L227.0 138.2 L244.0 142.2 L261.0 115.0 L278.0 144.3 L295.0 143.3 L312.0 145.3 L329.0 154.4" fill="none" stroke="#7a756b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="210.0" x2="210.0" y1="67.5" y2="83.7" stroke="#7a756b" stroke-width="7" stroke-linecap="butt" opacity=".55"/><path d="M40.0 29.1 L57.0 39.2 L74.0 47.3 L91.0 72.6 L108.0 97.8 L125.0 106.9 L142.0 120.0 L159.0 135.2 L176.0 125.1 L193.0 126.1 L210.0 133.2" fill="none" stroke="#1f6fb0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M210.0 133.2 L227.0 125.1 L244.0 122.0 L261.0 81.7 L278.0 108.9 L295.0 125.1 L312.0 117.0 L329.0 95.8 L346.0 133.2" fill="none" stroke="#bf5622" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40.0" cy="29.1" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="38.0" y="20.1" text-anchor="start" class="vl">18,7</text><circle cx="210.0" cy="133.2" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="204.0" y="150.2" text-anchor="end" class="vl">8,4</text><circle cx="346.0" cy="133.2" r="4.2" fill="#bf5622" stroke="#fff" stroke-width="2"/><text x="348.0" y="150.2" text-anchor="end" class="vl">8,4</text><text x="327.0" y="86.8" text-anchor="middle" class="vl">12,1</text><line class="xh" y1="16" y2="218" stroke="rgba(0,0,0,.35)" visibility="hidden"/><rect class="hit" x="40" y="16" width="306" height="202" fill="transparent" tabindex="0"/></svg></div>
+<div class="panel"><h4>Desigualdad</h4><p class="sub">índice de Gini, de 0 a 100 (el eje empieza en 40)</p><svg viewBox="0 0 360 252" role="img" aria-label="Desigualdad. De 53,4 en 2007 a 44,7 en 2017 y 45,9 en 2025" data-chart="gin"><rect x="210.0" y="16" width="136.0" height="202" fill="#bf5622" opacity=".05"/><line x1="40" x2="346" y1="218.0" y2="218.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="222.0" text-anchor="end" class="ax">40</text><line x1="40" x2="346" y1="154.9" y2="154.9" stroke="rgba(0,0,0,.08)"/><text x="33" y="158.9" text-anchor="end" class="ax">45</text><line x1="40" x2="346" y1="91.8" y2="91.8" stroke="rgba(0,0,0,.08)"/><text x="33" y="95.8" text-anchor="end" class="ax">50</text><line x1="40" x2="346" y1="28.6" y2="28.6" stroke="rgba(0,0,0,.08)"/><text x="33" y="32.6" text-anchor="end" class="ax">55</text><text x="40.0" y="240" text-anchor="middle" class="ax">2007</text><text x="125.0" y="240" text-anchor="middle" class="ax">2012</text><text x="210.0" y="240" text-anchor="middle" class="ax">2017</text><text x="278.0" y="240" text-anchor="middle" class="ax">2021</text><text x="346.0" y="240" text-anchor="middle" class="ax">2025</text><path d="M210.0 161.2 L227.0 176.3 L244.0 185.2 L261.0 170.0 L278.0 192.8 L295.0 191.5 L312.0 185.2 L329.0 197.8" fill="none" stroke="#7a756b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="210.0" x2="210.0" y1="109.4" y2="117.0" stroke="#7a756b" stroke-width="7" stroke-linecap="butt" opacity=".55"/><path d="M40.0 48.8 L57.0 94.3 L74.0 110.7 L91.0 106.9 L108.0 143.5 L125.0 141.0 L142.0 130.9 L159.0 154.9 L176.0 142.2 L193.0 154.9 L210.0 158.7" fill="none" stroke="#1f6fb0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M210.0 158.7 L227.0 149.8 L244.0 146.0 L261.0 125.8 L278.0 144.8 L295.0 148.6 L312.0 159.9 L329.0 152.3 L346.0 143.5" fill="none" stroke="#bf5622" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40.0" cy="48.8" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="38.0" y="39.8" text-anchor="start" class="vl">53,4</text><circle cx="210.0" cy="158.7" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="204.0" y="175.7" text-anchor="end" class="vl">44,7</text><circle cx="346.0" cy="143.5" r="4.2" fill="#bf5622" stroke="#fff" stroke-width="2"/><text x="348.0" y="134.5" text-anchor="end" class="vl">45,9</text><line class="xh" y1="16" y2="218" stroke="rgba(0,0,0,.35)" visibility="hidden"/><rect class="hit" x="40" y="16" width="306" height="202" fill="transparent" tabindex="0"/></svg></div>
+<div class="panel"><h4>PIB por habitante</h4><p class="sub">dólares constantes, PPA (el eje empieza en 10&nbsp;000)</p><svg viewBox="0 0 360 252" role="img" aria-label="PIB por habitante. De 10 953 en 2007 a 14 179 en 2017 y 14 319 en 2025" data-chart="pib"><rect x="210.0" y="16" width="136.0" height="202" fill="#bf5622" opacity=".05"/><line x1="40" x2="346" y1="218.0" y2="218.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="222.0" text-anchor="end" class="ax">10 000</text><line x1="40" x2="346" y1="160.3" y2="160.3" stroke="rgba(0,0,0,.08)"/><text x="33" y="164.3" text-anchor="end" class="ax">12 000</text><line x1="40" x2="346" y1="102.6" y2="102.6" stroke="rgba(0,0,0,.08)"/><text x="33" y="106.6" text-anchor="end" class="ax">14 000</text><line x1="40" x2="346" y1="44.9" y2="44.9" stroke="rgba(0,0,0,.08)"/><text x="33" y="48.9" text-anchor="end" class="ax">16 000</text><text x="40.0" y="240" text-anchor="middle" class="ax">2007</text><text x="125.0" y="240" text-anchor="middle" class="ax">2012</text><text x="210.0" y="240" text-anchor="middle" class="ax">2017</text><text x="278.0" y="240" text-anchor="middle" class="ax">2021</text><text x="346.0" y="240" text-anchor="middle" class="ax">2025</text><path d="M210.0 96.3 L227.0 88.9 L244.0 85.2 L261.0 137.2 L278.0 98.3 L295.0 77.9 L312.0 64.7 L329.0 56.6 L346.0 46.8" fill="none" stroke="#7a756b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="210.0" x2="210.0" y1="92.1" y2="121.1" stroke="#7a756b" stroke-width="7" stroke-linecap="butt" opacity=".55"/><path d="M40.0 190.5 L57.0 175.4 L74.0 177.5 L91.0 169.9 L108.0 147.3 L125.0 132.6 L142.0 111.5 L159.0 100.7 L176.0 106.0 L193.0 114.5 L210.0 97.4" fill="none" stroke="#1f6fb0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M210.0 97.4 L227.0 100.1 L244.0 106.3 L261.0 147.6 L278.0 116.8 L295.0 97.2 L312.0 93.3 L329.0 104.8 L346.0 93.4" fill="none" stroke="#bf5622" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40.0" cy="190.5" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="44.0" y="208.5" text-anchor="start" class="vl">10 953</text><circle cx="210.0" cy="97.4" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="204.0" y="87.4" text-anchor="end" class="vl">14 179</text><circle cx="346.0" cy="93.4" r="4.2" fill="#bf5622" stroke="#fff" stroke-width="2"/><text x="348.0" y="84.4" text-anchor="end" class="vl">14 319</text><line class="xh" y1="16" y2="218" stroke="rgba(0,0,0,.35)" visibility="hidden"/><rect class="hit" x="40" y="16" width="306" height="202" fill="transparent" tabindex="0"/></svg></div>
+    </div>
+    <figcaption>Figura 1. Ecuador frente a lo que cabía esperar. La barra gris de 2017 resume los dos ajustes que toman al correísmo como el cambio; la línea discontinua es el Ecuador sintético ajustado a 2007-2017. En pobreza y desigualdad, lo esperable llega hasta 2024. Pase el cursor o toque cada gráfico para ver los valores.</figcaption>
+  </figure>
+
+  <p>El patrón es nítido en tres de los cuatro paneles. Al terminar el correísmo, los homicidios, la pobreza y la desigualdad estaban <strong>por debajo</strong> de lo esperable. Después, los tres quedaron <strong>por encima</strong>. Con el PIB por habitante no ocurre ni lo uno ni lo otro: creció 29% en la primera etapa y 1% en la segunda, pero en ninguna se aparta de su contrafactual de manera concluyente.</p>
+
+  <div class="table-wrap two balance">
+  <table>
+    <thead><tr><th>Resultado</th><th>Correísmo, 2007-2017</th><th>Anticorreísmo, 2017-2025</th></tr></thead>
+    <tbody>
+      <tr><td>Homicidios</td><td>Caen 64%. Terminan entre 9 y 14 puntos por debajo de lo esperable.</td><td>Se multiplican casi por nueve. Terminan unos 44 puntos por encima.</td></tr>
+      <tr><td>Pobreza</td><td>Baja más de 10 puntos. Termina entre 5 y 6,5 puntos por debajo.</td><td>Sube hasta 12,1% en 2024, entre 6 y 7 puntos por encima. En 2025 vuelve al nivel de 2017.</td></tr>
+      <tr><td>Desigualdad</td><td>El Gini baja casi 9 puntos. Termina entre 3 y 4 por debajo.</td><td>Deja de bajar. En 2024 está 3,6 puntos por encima.</td></tr>
+      <tr><td>PIB por habitante</td><td>Crece 29%. Brecha no concluyente.</td><td>Crece 1%. Brecha no concluyente.</td></tr>
+      <tr class="highlight"><td>Estado</td><td><strong>Se fortalece</strong>, de forma desigual: más planificación, más gasto social y 24 ministerios nuevos.</td><td><strong>Se desarma</strong>, de forma selectiva: 12 de esos 24 ministerios desaparecen con Moreno.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Tabla 2. Balance de los dos períodos. En el caso del Estado no hay contrafactual: la evidencia es descriptiva.</p>
+
+  <h2><span class="num">04</span>Pobreza y desigualdad: la década que avanzó y la que se detuvo</h2>
+  <p>Entre 2007 y 2017 la pobreza bajó de 18,7% a 8,4%, menos de la mitad, y el índice de Gini pasó de 53,4 a 44,7. No fue solo una buena época para la región: en una <a href="https://doi.org/10.1057/s41599-025-05940-3" target="_blank" rel="noopener">comparación de once países</a>, Ecuador logró entre 2006 y 2016 la segunda mayor caída de la desigualdad y la segunda mayor reducción de homicidios.</p>
+  <p>Después el avance se detuvo. La pobreza subió a 12,1% en 2024, cuando un país parecido habría estado entre 5% y 6%. En 2025 volvió a 8,4%, que es una buena noticia y también una medida del tiempo perdido: <strong>ocho años después, la pobreza está donde Correa la dejó</strong>. La desigualdad no se disparó; simplemente dejó de caer, mientras en los países de comparación seguía bajando.</p>
+
+  <h2><span class="num">05</span>Homicidios: el contraste más brutal</h2>
+  <p>Con el correísmo la tasa bajó de 15,9 a 5,8. Con el anticorreísmo llegó a 50,9, cuando lo esperable era entre 6 y 7. Es la mayor brecha entre los trece países comparados, y se sostiene aunque se cambien los años de ajuste o se retire a cualquiera de ellos. Si se suma a El Salvador, con datos hasta 2022, Ecuador pasa al tercer lugar y la brecha no cambia.</p>
+  <p>La violencia, sin embargo, no estalló el día después de la ruptura. Hasta 2020 la tasa se mantuvo baja; a partir de 2021 se disparó. Ese desfase tiene una explicación posible, que la investigación llama <em>desmonte de costo diferido</em>: un gobierno recorta, el siguiente no repone a tiempo, y la factura llega cuando un choque externo reclama lo que ya no está. En Ecuador, el recorte se concentra en Moreno. El choque llegó entre fines de 2020 y 2021, con la fragmentación de la principal organización criminal y la expansión de la coca en Colombia. Las mayores brechas aparecen con Lasso y con Noboa.</p>
+  <p>Las cárceles muestran la secuencia en miniatura. El gasto por persona privada de libertad cayó de 3400 dólares en 2017 a 2289 en 2020. En octubre de 2019 había 1489 agentes penitenciarios donde se necesitaban 4642. Las muertes violentas en prisión pasaron de 46 en 2020 a 316 en los once primeros meses de 2021.</p>
+
+  <h2><span class="num">06</span>El Estado: construir y desarmar</h2>
+  <figure>
+    <div class="grid2">
+<div class="panel"><h4>Consumo del gobierno</h4><p class="sub">% del PIB (el eje empieza en 8)</p><svg viewBox="0 0 360 252" role="img" aria-label="Consumo del gobierno. De 10,9 en 2006 a 15,3 en 2017 y 12,8 en 2025" data-chart="gob"><rect x="217.2" y="16" width="128.8" height="202" fill="#bf5622" opacity=".05"/><line x1="40" x2="346" y1="218.0" y2="218.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="222.0" text-anchor="end" class="ax">8</text><line x1="40" x2="346" y1="177.6" y2="177.6" stroke="rgba(0,0,0,.08)"/><text x="33" y="181.6" text-anchor="end" class="ax">10</text><line x1="40" x2="346" y1="137.2" y2="137.2" stroke="rgba(0,0,0,.08)"/><text x="33" y="141.2" text-anchor="end" class="ax">12</text><line x1="40" x2="346" y1="96.8" y2="96.8" stroke="rgba(0,0,0,.08)"/><text x="33" y="100.8" text-anchor="end" class="ax">14</text><line x1="40" x2="346" y1="56.4" y2="56.4" stroke="rgba(0,0,0,.08)"/><text x="33" y="60.4" text-anchor="end" class="ax">16</text><line x1="40" x2="346" y1="16.0" y2="16.0" stroke="rgba(0,0,0,.08)"/><text x="33" y="20.0" text-anchor="end" class="ax">18</text><text x="40.0" y="240" text-anchor="middle" class="ax">2006</text><text x="120.5" y="240" text-anchor="middle" class="ax">2011</text><text x="217.2" y="240" text-anchor="middle" class="ax">2017</text><text x="281.6" y="240" text-anchor="middle" class="ax">2021</text><text x="346.0" y="240" text-anchor="middle" class="ax">2025</text><path d="M40.0 159.4 L56.1 153.4 L72.2 137.2 L88.3 88.7 L104.4 102.9 L120.5 115.0 L136.6 102.9 L152.7 92.8 L168.8 82.7 L184.9 68.5 L201.1 62.5 L217.2 70.5" fill="none" stroke="#1f6fb0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M217.2 70.5 L233.3 64.5 L249.4 72.6 L265.5 50.3 L281.6 88.7 L297.7 106.9 L313.8 104.9 L329.9 108.9 L346.0 121.0" fill="none" stroke="#bf5622" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40.0" cy="159.4" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="38.0" y="177.4" text-anchor="start" class="vl">10,9</text><circle cx="217.2" cy="70.5" r="4.2" fill="#1f6fb0" stroke="#fff" stroke-width="2"/><text x="217.2" y="89.5" text-anchor="middle" class="vl">15,3</text><circle cx="346.0" cy="121.0" r="4.2" fill="#bf5622" stroke="#fff" stroke-width="2"/><text x="348.0" y="139.0" text-anchor="end" class="vl">12,8</text><line class="xh" y1="16" y2="218" stroke="rgba(0,0,0,.35)" visibility="hidden"/><rect class="hit" x="40" y="16" width="306" height="202" fill="transparent" tabindex="0"/></svg></div>
+<div class="panel"><h4>Gasto ejecutado con Moreno</h4><p class="sub">variación real entre 2017 y 2019</p><svg viewBox="0 0 360 232" role="img" aria-label="Variación del gasto real ejecutado entre 2017 y 2019: Inteligencia -45%; Ministerio del Interior -35%; Cárceles -26%; Judicatura -12%; Fiscalía -0%; Policía +5%"><rect x="200.6" y="14" width="99.4" height="18" rx="3" fill="#bf5622"/><text x="193.6" y="27.5" text-anchor="end" class="vl">−45%</text><text x="0" y="27.5" class="lb">Inteligencia</text><rect x="222.6" y="50" width="77.4" height="18" rx="3" fill="#bf5622"/><text x="215.6" y="63.5" text-anchor="end" class="vl">−35%</text><text x="0" y="63.5" class="lb">Ministerio del Interior</text><rect x="242.4" y="86" width="57.6" height="18" rx="3" fill="#bf5622"/><text x="235.4" y="99.5" text-anchor="end" class="vl">−26%</text><text x="0" y="99.5" class="lb">Cárceles</text><rect x="272.5" y="122" width="27.5" height="18" rx="3" fill="#bf5622"/><text x="265.5" y="135.5" text-anchor="end" class="vl">−12%</text><text x="0" y="135.5" class="lb">Judicatura</text><rect x="298.9" y="158" width="1.5" height="18" rx="3" fill="#7a756b"/><text x="291.9" y="171.5" text-anchor="end" class="vl">−0,5%</text><text x="0" y="171.5" class="lb">Fiscalía</text><rect x="300.0" y="194" width="11.4" height="18" rx="3" fill="#7a756b"/><text x="318.4" y="207.5" text-anchor="start" class="vl">+5%</text><text x="0" y="207.5" class="lb">Policía</text><line x1="300" x2="300" y1="4" y2="226" stroke="rgba(0,0,0,.35)"/></svg></div>
+    </div>
+    <figcaption>Figura 2. El tamaño del Estado y el recorte en seguridad. El pico de 2020 refleja en parte la caída del PIB en la pandemia. El gasto por institución está deflactado con el índice de precios al consumidor.</figcaption>
+  </figure>
+  <p>El correísmo fortaleció el Estado. Potenció la planificación, amplió la administración pública y llevó el gasto social <a href="https://doi.org/10.1108/IJSSP-10-2020-0484" target="_blank" rel="noopener">de 4,2% a 9,3% del PIB</a> entre 2006 y 2016. En seguridad, <a href="https://doi.org/10.1353/jod.2026.a977949" target="_blank" rel="noopener">Mayorga y Thaler</a> atribuyen la caída de los homicidios a un esfuerzo estatal que rehízo las instituciones y recuperó territorio.</p>
+  <p>El anticorreísmo ha desarmado buena parte de lo construido. De los 24 ministerios creados entre 2007 y 2017, <a href="https://revistadigital.uce.edu.ec/index.php/hoy/article/view/7896" target="_blank" rel="noopener">12 fueron eliminados y 4 perdieron jerarquía</a> con Moreno. En dos años, el gasto real cayó 45% en inteligencia, 35% en el Ministerio del Interior y 26% en las cárceles: justo las funciones que después harían falta. Lasso intentó reconstruir, pero sus decretos llegaron en 2022, con la escalada en curso; Noboa suprimió en 2024 la secretaría de seguridad que Lasso había creado.</p>
+
+  <h2><span class="num">07</span>Un proyecto contra alguien</h2>
+  <p>Moreno, Lasso y Noboa difieren en origen, coalición y política de seguridad. Los une el adversario. El correísmo puede discutirse, y mucho, pero tenía un programa: se sabía qué quería construir. El anticorreísmo ha coincidido en qué quitar, no en qué poner en su lugar.</p>
+  <p>Ese rechazo alcanzó también el derecho del adversario a competir. Correa no puede aspirar a la presidencia desde la consulta de 2018 ni a la vicepresidencia desde 2020, cuando quedó en firme su condena por cohecho. Noboa pactó con el correísmo durante poco más de cuatro meses; el acuerdo terminó en abril de 2024, cuando el Gobierno ordenó entrar en la Embajada de México para detener a Jorge Glas. En 2026 la Revolución Ciudadana fue suspendida y perdió su casillero en las elecciones seccionales, y dos de sus figuras, Aquiles Alvarez y Luisa González, recibieron prisión preventiva.</p>
+  <p>Cada decisión tuvo su propia causa judicial o administrativa, y una prisión preventiva no es una condena. Lo que se sostiene aquí es un juicio político: <strong>la acumulación, bajo gobiernos del mismo signo, dibuja una persecución</strong>, aunque ningún fallo aislado la pruebe.</p>
+
+  <h2><span class="num">08</span>Lo que estos datos no dicen</h2>
+  <p>Un contraste fuerte obliga a ser claro con sus límites.</p>
+  <p><strong>No todo es efecto del cambio de gobierno.</strong> El método mide la distancia frente a un país parecido, no la reparte entre la política, la pandemia, el petróleo y el narcotráfico.</p>
+  <p><strong>La evidencia no es igual de firme en las dos etapas.</strong> El retroceso posterior en homicidios y pobreza está mejor medido que el avance anterior. En pobreza, según los años que se usen, buena parte de la ventaja ya existía en 2007; la brecha de desigualdad es la que más depende de los países elegidos.</p>
+  <p><strong>El Estado correísta no era sólido en todo.</strong> En política industrial, <a href="https://doi.org/10.18352/erlacs.10154" target="_blank" rel="noopener">Andrade y Nicholls</a> sostienen que ganó autoridad a costa de capacidad, y el gasto penitenciario ya había empezado a caer antes de 2017.</p>
+  <p><strong>El anticorreísmo no recortó todo.</strong> El gasto de la Policía subió, el de la Fiscalía casi no varió, el hacinamiento carcelario bajó de 36% en 2018 a 26,8% en 2021 y la inteligencia recuperó en 2020 buena parte de su presupuesto.</p>
+
+  <h2><span class="num">09</span>Conclusión</h2>
+  <p>¿Quién gobernó mejor? <strong>En los indicadores de esta entrada, el correísmo.</strong> En ninguno de los cuatro resultados medidos el anticorreísmo superó lo que cabía esperar. El correísmo lo hizo en tres. Con todos los matices anteriores, el balance no es simétrico: una década dejó menos pobreza, menos desigualdad, menos muertes y un Estado más fuerte, aunque de cimientos frágiles; la etapa siguiente detuvo el avance social, desarmó buena parte de ese Estado y convive con una tasa de homicidios casi nueve veces mayor.</p>
+  <p>El correísmo y el anticorreísmo llevan años discutiendo quién rompió el país. Los datos favorecen al primero y pesan sobre el segundo. <strong>Supo contra quién gobernaba; no mostró para qué.</strong></p>
+
+  <h3>Datos y código</h3>
+  <p>Todos los resultados calculados para esta entrada, incluido el ejemplo de la panadería, se pueden reproducir con un solo archivo de Python. La carpeta contiene los datos, el código, las tablas, las figuras y una guía de uso.</p>
+  <div class="downloads"><a class="dl" href="https://drive.google.com/drive/folders/1wYmZci-sAypoIJzb7ppQTOlBIjwVH3tT?usp=sharing" target="_blank" rel="noopener">Abrir la carpeta con el código en Python</a></div>
+
+  <h3>Nota metodológica</h3>
+  <div class="callout">
+    <p>Se hacen dos ejercicios: uno con corte en 2007, para evaluar el correísmo en 2017, y otro ajustado a 2007-2017, para evaluar lo que siguió. Los rangos del texto recogen distintos años de ajuste o dos estimadores, el clásico y el aumentado, que corrige el desajuste que deja la mezcla; la línea discontinua de la Figura 1 es el clásico.</p>
+    <p>PIB por habitante en dólares internacionales constantes de 2021 (PPA). Pobreza con la línea internacional de 4,20 dólares diarios, que no es la oficial del INEC; no hay aún un valor comparable de los demás países para 2025. Homicidios del Banco Mundial hasta 2023 y de InSight Crime para 2024 y 2025. El gasto por institución procede de registros del Ministerio de Finanzas reproducidos por la Asamblea Nacional (2021). El año 2017 cierra una etapa y abre la otra en los gráficos; Moreno asumió en mayo de ese año.</p>
+  </div>
+
+  <h3>Fuentes citadas</h3>
+  <p class="ref">Abadie, A. y Gardeazabal, J. (2003). The economic costs of conflict: A case study of the Basque Country. <em>American Economic Review</em>, 93(1). · Abadie, A., Diamond, A. y Hainmueller, J. (2010). Synthetic control methods for comparative case studies. <em>Journal of the American Statistical Association</em>, 105(490). · Absher, S., Grier, K. y Grier, R. (2020). The economic consequences of durable left-populist regimes in Latin America. <em>Journal of Economic Behavior &amp; Organization</em>, 177. · Andrade, P. y Nicholls, E. (2017). La relación entre capacidad y autoridad en el Estado. <em>European Review of Latin American and Caribbean Studies</em>, 103. · Funke, M., Schularick, M. y Trebesch, C. (2023). Populist leaders and the economy. <em>American Economic Review</em>, 113(12). · Mayorga, G. y Thaler, K. M. (2026). Crime, crackdowns, and democracy in Ecuador. <em>Journal of Democracy</em>, 37(1). · Restrepo Echavarría, R. y Oliván López, F. (2025). The Citizens’ Revolution in Ecuador. <em>Humanities and Social Sciences Communications</em>, 12. · Robalino, M. I. (2025). Cambios en la estructura de la Función Ejecutiva de Ecuador. <em>Sociología y Política HOY</em>, 10. · Ubasart-González, G. y Minteguiaga, A. (2022). State transformations and welfare models. <em>International Journal of Sociology and Social Policy</em>, 42(1/2). · <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener">Banco Mundial, World Development Indicators</a>.</p>
+</section>
+</div>
+
+<div class="container">
+<footer>
+  <div class="footer-inner">
+    <p class="footer-text">Autor: Juan Pablo Jaramillo-Ramón · ORCID: <a href="https://orcid.org/0000-0001-6161-4477" target="_blank" rel="noopener">0000-0001-6161-4477</a> · <a href="https://jpjaramillo25.github.io/blog/">jpjaramillo25.github.io/blog/</a></p>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var D={"hom": {"x0": 2007, "L": 40, "w": 306, "W": 360, "d": 1, "u": "", "r": {"2007": 15.9, "2008": 17.9, "2009": 17.7, "2010": 17.4, "2011": 15.3, "2012": 12.3, "2013": 10.9, "2014": 8.2, "2015": 6.5, "2016": 5.8, "2017": 5.8, "2018": 5.8, "2019": 6.8, "2020": 7.8, "2021": 14.1, "2022": 27.4, "2023": 45.7, "2024": 38.8, "2025": 50.9}, "s": {"2018": 7.4, "2019": 7.3, "2020": 7.4, "2021": 7.9, "2022": 9.8, "2023": 8.8, "2024": 8.0, "2025": 7.2}, "rng": [15.0, 20.2], "cut": 2017}, "pob": {"x0": 2007, "L": 40, "w": 306, "W": 360, "d": 1, "u": "%", "r": {"2007": 18.7, "2008": 17.7, "2009": 16.9, "2010": 14.4, "2011": 11.9, "2012": 11.0, "2013": 9.7, "2014": 8.2, "2015": 9.2, "2016": 9.1, "2017": 8.4, "2018": 9.2, "2019": 9.5, "2020": 13.5, "2021": 10.8, "2022": 9.2, "2023": 10.0, "2024": 12.1, "2025": 8.4}, "s": {"2018": 7.9, "2019": 7.5, "2020": 10.2, "2021": 7.3, "2022": 7.4, "2023": 7.2, "2024": 6.3}, "rng": [13.3, 14.9], "cut": 2017}, "gin": {"x0": 2007, "L": 40, "w": 306, "W": 360, "d": 1, "u": "", "r": {"2007": 53.4, "2008": 49.8, "2009": 48.5, "2010": 48.8, "2011": 45.9, "2012": 46.1, "2013": 46.9, "2014": 45.0, "2015": 46.0, "2016": 45.0, "2017": 44.7, "2018": 45.4, "2019": 45.7, "2020": 47.3, "2021": 45.8, "2022": 45.5, "2023": 44.6, "2024": 45.2, "2025": 45.9}, "s": {"2018": 43.3, "2019": 42.6, "2020": 43.8, "2021": 42.0, "2022": 42.1, "2023": 42.6, "2024": 41.6}, "rng": [48.0, 48.6], "cut": 2017}, "pib": {"x0": 2007, "L": 40, "w": 306, "W": 360, "d": 0, "u": "", "r": {"2007": 10953.0, "2008": 11475.0, "2009": 11404.0, "2010": 11666.0, "2011": 12449.0, "2012": 12961.0, "2013": 13689.0, "2014": 14065.0, "2015": 13882.0, "2016": 13587.0, "2017": 14179.0, "2018": 14084.0, "2019": 13870.0, "2020": 12440.0, "2021": 13507.0, "2022": 14187.0, "2023": 14321.0, "2024": 13922.0, "2025": 14319.0}, "s": {"2018": 14473.0, "2019": 14602.0, "2020": 12800.0, "2021": 14149.0, "2022": 14854.0, "2023": 15312.0, "2024": 15593.0, "2025": 15933.0}, "rng": [13357, 14364], "cut": 2017}, "gob": {"x0": 2006, "L": 40, "w": 306, "W": 360, "d": 1, "u": "%", "r": {"2006": 10.9, "2007": 11.2, "2008": 12.0, "2009": 14.4, "2010": 13.7, "2011": 13.1, "2012": 13.7, "2013": 14.2, "2014": 14.7, "2015": 15.4, "2016": 15.7, "2017": 15.3, "2018": 15.6, "2019": 15.2, "2020": 16.3, "2021": 14.4, "2022": 13.5, "2023": 13.6, "2024": 13.4, "2025": 12.8}, "s": {}, "rng": null, "cut": 2017}};
+  function f(v,d){if(d===0)return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');return v.toFixed(d).replace('.',',');}
+  document.querySelectorAll('svg[data-chart]').forEach(function(s){
+    var c=D[s.dataset.chart],box=s.parentNode,hit=s.querySelector('.hit'),xh=s.querySelector('.xh'),tip=document.createElement('div'),cur=c.cut;
+    tip.className='tip';tip.hidden=true;box.appendChild(tip);
+    function show(y){
+      y=Math.max(c.x0,Math.min(2025,y));cur=y;
+      var x=c.L+(y-c.x0)*c.w/(2025-c.x0);xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');
+      var h='<b>'+y+'</b>Ecuador: '+f(c.r[y],c.d)+c.u;
+      if(y===c.cut&&c.rng)h+='<br>Esperable sin correísmo: '+f(c.rng[0],c.d)+' a '+f(c.rng[1],c.d)+c.u;
+      else if(c.s[y]!==undefined)h+='<br>Esperable: '+f(c.s[y],c.d)+c.u;
+      tip.innerHTML=h;tip.hidden=false;
+      var b=box.getBoundingClientRect(),r=s.getBoundingClientRect(),px=r.left-b.left+x*r.width/c.W,w=tip.offsetWidth;
+      tip.style.left=Math.max(4,Math.min(b.width-w-6,px+(px+w+16>b.width?-w-10:10)))+'px';tip.style.top=(r.top-b.top+10)+'px';
+    }
+    function hide(){tip.hidden=true;xh.setAttribute('visibility','hidden');}
+    function mv(e){var r=s.getBoundingClientRect();show(Math.round(c.x0+((e.clientX-r.left)*c.W/r.width-c.L)*(2025-c.x0)/c.w));}
+    hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);
+    hit.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide();});
+    hit.addEventListener('focus',function(){show(cur);});hit.addEventListener('blur',hide);
+    hit.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'){show(cur-1);e.preventDefault();}});
+  });
+})();
+</script>
+</body>
+</html>
